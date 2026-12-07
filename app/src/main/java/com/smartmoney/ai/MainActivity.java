@@ -1,6 +1,9 @@
 package com.smartmoney.ai;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.text.InputType;
+import android.widget.EditText;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -69,6 +72,41 @@ public class MainActivity extends Activity {
         return box;
     }
 
+    private void showAmountDialog(String heading, String kind) {
+        EditText input = new EditText(this);
+        input.setHint("Enter sample amount (₹)");
+        input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        new AlertDialog.Builder(this)
+            .setTitle(heading + " (Demo)")
+            .setMessage("Enter a sample amount. This stays on this demo screen only.")
+            .setView(input)
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Save", (dialog, which) -> {
+                String amount = input.getText().toString().trim();
+                if (amount.isEmpty()) {
+                    Toast.makeText(this, "Please enter an amount", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, kind + " ₹" + amount + " recorded for this demo.", Toast.LENGTH_LONG).show();
+                }
+            }).show();
+    }
+
+    private void showGoalDialog() {
+        EditText input = new EditText(this);
+        input.setHint("Example: Save for a bicycle");
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        new AlertDialog.Builder(this)
+            .setTitle("Create Savings Goal")
+            .setMessage("Add a sample goal name. No money is transferred or stored.")
+            .setView(input)
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Create", (dialog, which) -> {
+                String goal = input.getText().toString().trim();
+                if (goal.isEmpty()) goal = "My savings goal";
+                Toast.makeText(this, "Goal created: " + goal + " (Demo)", Toast.LENGTH_LONG).show();
+            }).show();
+    }
+
     private void showDemo(String feature) {
         Toast.makeText(this, feature + " — demo feature", Toast.LENGTH_SHORT).show();
     }
@@ -78,7 +116,11 @@ public class MainActivity extends Activity {
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(14), dp(12), dp(14), dp(12));
         t.setBackground(shape(Color.rgb(35, 43, 70), 14));
-        t.setOnClickListener(v -> showDemo(title));
+        t.setOnClickListener(v -> {
+            if (title.contains("Income")) showAmountDialog("Add Income", "Income");
+            else if (title.contains("Expense")) showAmountDialog("Add Expense", "Expense");
+            else showDemo(title);
+        });
         return t;
     }
 
@@ -194,7 +236,11 @@ public class MainActivity extends Activity {
         item.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
         TextView arrow = label("›", 26, accent, true);
         item.addView(arrow);
-        item.setOnClickListener(v -> showDemo(title));
+        item.setOnClickListener(v -> {
+            if (title.equals("Money Manager")) showAmountDialog("Add a record", "Income or Expense");
+            else if (title.equals("Savings Goals")) showGoalDialog();
+            else showDemo(title);
+        });
         LinearLayout.LayoutParams p = params(-1, -2);
         p.setMargins(0, 0, 0, dp(9));
         root.addView(item, p);
