@@ -318,6 +318,48 @@ public class MainActivity extends Activity {
         root.addView(balance);
 
         addSpace(root, 20);
+        LinearLayout bankHeader = new LinearLayout(this);
+        bankHeader.setGravity(Gravity.CENTER_VERTICAL);
+        bankHeader.addView(label("My Bank Accounts", 17, Color.rgb(245, 247, 255), true), new LinearLayout.LayoutParams(0, -2, 1));
+        bankHeader.addView(label("DEMO VIEW", 10, cyan, true));
+        root.addView(bankHeader);
+        addSpace(root, 9);
+        LinearLayout bankPanel = column();
+        bankPanel.setPadding(dp(14), dp(14), dp(14), dp(14));
+        bankPanel.setBackground(shape(panel, 19));
+        LinearLayout bankTop = new LinearLayout(this);
+        bankTop.setGravity(Gravity.CENTER_VERTICAL);
+        TextView bankGlyph = label("🏦", 25, cyan, true);
+        bankGlyph.setGravity(Gravity.CENTER);
+        bankGlyph.setBackground(shape(Color.rgb(30, 41, 65), 14));
+        bankTop.addView(bankGlyph, params(50, 50));
+        LinearLayout bankCopy = column();
+        bankCopy.setPadding(dp(11), 0, 0, 0);
+        bankCopy.addView(label("Bank discovery", 14, Color.WHITE, true));
+        addSpace(bankCopy, 3);
+        bankCopy.addView(label("Banks linked to your mobile number", 10, muted, false));
+        bankTop.addView(bankCopy);
+        bankPanel.addView(bankTop);
+        addSpace(bankPanel, 12);
+        bankPanel.addView(bankCard("State Bank of India", "SBI", cyan));
+        addSpace(bankPanel, 7);
+        bankPanel.addView(bankCard("HDFC Bank", "HDFC", purple));
+        addSpace(bankPanel, 7);
+        bankPanel.addView(bankCard("ICICI Bank", "ICICI", cyan));
+        addSpace(bankPanel, 7);
+        bankPanel.addView(bankCard("Axis Bank", "AXIS", purple));
+        addSpace(bankPanel, 7);
+        bankPanel.addView(bankCard("Punjab National Bank", "PNB", cyan));
+        addSpace(bankPanel, 10);
+        TextView discover = label("CHECK BANKS  →", 11, Color.rgb(8, 10, 18), true);
+        discover.setGravity(Gravity.CENTER);
+        discover.setPadding(dp(12), dp(12), dp(12), dp(12));
+        discover.setBackground(shape(cyan, 12));
+        discover.setOnClickListener(v -> showBankDiscoveryInfo());
+        bankPanel.addView(discover);
+        root.addView(bankPanel);
+
+        addSpace(root, 20);
         LinearLayout section = new LinearLayout(this);
         section.setGravity(Gravity.CENTER_VERTICAL);
         section.addView(label("Money transfers", 17, Color.rgb(245, 247, 255), true), new LinearLayout.LayoutParams(0, -2, 1));
@@ -453,6 +495,33 @@ public class MainActivity extends Activity {
         root.addView(item, p);
     }
 
+
+    private View bankCard(String bankName, String shortName, int accent) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(10), dp(9), dp(10), dp(9));
+        row.setBackground(shape(Color.rgb(29, 35, 53), 13));
+        TextView badge = label(shortName, 10, accent, true);
+        badge.setGravity(Gravity.CENTER);
+        badge.setBackground(shape(Color.rgb(42, 48, 70), 10));
+        row.addView(badge, params(48, 38));
+        TextView name = label(bankName, 12, Color.rgb(240, 244, 255), true);
+        LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(0, -2, 1);
+        nameParams.setMargins(dp(10), 0, dp(4), 0);
+        row.addView(name, nameParams);
+        TextView status = label("DEMO", 9, cyan, true);
+        row.addView(status);
+        row.setOnClickListener(v -> showBankDiscoveryInfo());
+        return row;
+    }
+
+    private void showBankDiscoveryInfo() {
+        new AlertDialog.Builder(this)
+            .setTitle("Bank discovery • Demo")
+            .setMessage("These are sample bank names only. SMART MONEY AI is not connected to NPCI, UPI or any bank service, so it cannot detect which accounts are actually linked to your mobile number. No account number, OTP, UPI PIN or password is requested.")
+            .setPositiveButton("OK", null)
+            .show();
+    }
 
     private View serviceTile(String symbol, String title, int accent) {
         LinearLayout tile = column();
