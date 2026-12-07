@@ -82,7 +82,7 @@ if(active==="planner")renderTasks();
 if(active==="voice")document.getElementById("startVoice").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){res.textContent="ଏହି ବ୍ରାଉଜରରେ ଭଏସ୍ ଟାଇପିଂ ସମର୍ଥିତ ନୁହେଁ। ଫୋନ୍ କିବୋର୍ଡର ମାଇକ୍ ବ୍ୟବହାର କରନ୍ତୁ।";return}const rec=new SR();rec.lang="or-IN";rec.onresult=e=>{document.getElementById("entry").value+=" "+e.results[0][0].transcript};rec.onerror=()=>res.textContent="ଭଏସ୍ ଚିହ୍ନଟ ହୋଇନାହିଁ।";rec.start();res.textContent="ଶୁଣୁଛି…";};
 res.textContent="";ws.classList.remove("hidden");ws.scrollIntoView({behavior:"smooth"});
 });
-document.getElementById("close").onclick=()=>ws.classList.add("hidden");document.getElementById("clear").onclick=()=>{document.getElementById("entry").value="";res.textContent=""};
+document.getElementById("close").onclick=()=>ws.classList.add("hidden");document.getElementById("clear").onclick=()=>{const e=document.getElementById("entry");if(e)e.value="";res.textContent=""};
 function getTasks(){try{return JSON.parse(localStorage.getItem("onelife-tasks")||"[]")}catch(e){return []}}
 function renderTasks(){
 const view=document.getElementById("taskView");if(!view)return;
