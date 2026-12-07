@@ -21,6 +21,7 @@ import android.widget.Toast;
 import android.speech.tts.TextToSpeech;
 import java.util.Locale;
 import android.content.SharedPreferences;
+import android.content.Intent;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -203,6 +204,21 @@ public class MainActivity extends Activity {
                 if (goal.isEmpty()) goal = "My savings goal";
                 Toast.makeText(this, "Goal created: " + goal + " (Demo)", Toast.LENGTH_LONG).show();
             }).show();
+    }
+
+    private void showMarketingKit() {
+        String post = "✨ Welcome to SMART MONEY AI!\\n\\nA simple demo app to explore money tracking, savings goals and monthly overviews.\\n\\nTry the demo and share your feedback. This is not a bank, UPI or investment service. No real payments or guaranteed returns.\\n\\n#SmartMoneyAI #MoneyManagement";
+        new AlertDialog.Builder(this)
+            .setTitle("Marketing Starter Kit")
+            .setMessage(post + "\\n\\nShare this draft only with people who may genuinely find it useful. Avoid spam or misleading income claims.")
+            .setPositiveButton("Share draft", (d, w) -> {
+                Intent share = new Intent(Intent.ACTION_SEND);
+                share.setType("text/plain");
+                share.putExtra(Intent.EXTRA_TEXT, post);
+                startActivity(Intent.createChooser(share, "Share SMART MONEY AI post"));
+            })
+            .setNegativeButton("Close", null)
+            .show();
     }
 
     private void showDemo(String feature) {
@@ -432,6 +448,7 @@ public class MainActivity extends Activity {
         addTool(root, "Insurance Tracker", "Premium and renewal date notes • No policy lookup", purple);
         addTool(root, "Payment Voice Demo", "Test a simulated received announcement", cyan);
         addTool(root, "AI Money Insights", "Simple insights from demo figures", purple);
+        addTool(root, "Marketing Starter Kit", "Review and share an honest promo draft", cyan);
 
         TextView note = label("SAFE DEMO • No real UPI payments, bank connections, live investments or financial advice. All amounts shown are sample data.", 10, muted, false);
         note.setGravity(Gravity.CENTER);
@@ -486,6 +503,7 @@ public class MainActivity extends Activity {
             if (title.equals("Money Manager")) showMoneyManager();
             else if (title.equals("Savings Goals")) showGoalDialog();
             else if (title.equals("Payment Voice Demo")) showVoiceDemo();
+            else if (title.equals("Marketing Starter Kit")) showMarketingKit();
             else if (title.equals("Send Money") || title.equals("Receive Money") || title.equals("Scan QR") || title.equals("Transaction History")) showPaymentDemo(title);
             else if (title.endsWith("Tracker")) showTrackerDialog(title);
             else showDemo(title);
