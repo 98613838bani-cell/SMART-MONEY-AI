@@ -265,12 +265,15 @@ public class MainActivity extends Activity {
         addSpace(root, 22);
         LinearLayout balance = column();
         balance.setPadding(dp(19), dp(19), dp(19), dp(19));
-        balance.setBackground(shape(Color.rgb(26, 35, 65), 22));
-        balance.addView(label("TOTAL BALANCE", 12, muted, true));
+        GradientDrawable heroBg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Color.rgb(22, 65, 91), Color.rgb(43, 39, 91), Color.rgb(26, 31, 61)});
+        heroBg.setCornerRadius(dp(24));
+        heroBg.setStroke(dp(1), Color.rgb(67, 107, 145));
+        balance.setBackground(heroBg);
+        balance.addView(label("TOTAL BALANCE  •  OVERVIEW", 12, Color.rgb(199, 222, 242), true));
         addSpace(balance, 8);
-        balance.addView(label("₹ 25,000", 32, Color.WHITE, true));
+        balance.addView(label("₹25,000", 36, Color.WHITE, true));
         addSpace(balance, 5);
-        balance.addView(label("Sample demo amount  •  Not real account data", 11, cyan, false));
+        balance.addView(label("↗  Sample demo balance  •  Not real account data", 11, Color.rgb(155, 244, 222), false));
         addSpace(balance, 15);
         TextView viewDetails = action("VIEW MONEY SUMMARY  →");
         balance.addView(viewDetails);
@@ -298,7 +301,17 @@ public class MainActivity extends Activity {
         LinearLayout chartCard = column();
         chartCard.setPadding(dp(14), dp(12), dp(14), dp(12));
         chartCard.setBackground(shape(panel, 18));
-        chartCard.addView(new CashFlowChart(this), params(-1, 150));
+        LinearLayout chartLegend = new LinearLayout(this);
+        chartLegend.setOrientation(LinearLayout.HORIZONTAL);
+        chartLegend.addView(label("● Income", 11, cyan, true));
+        LinearLayout.LayoutParams legendGap = params(-2, -2);
+        legendGap.setMargins(dp(16), 0, 0, 0);
+        chartLegend.addView(label("● Expense", 11, purple, true), legendGap);
+        chartCard.addView(chartLegend);
+        addSpace(chartCard, 6);
+        chartCard.addView(label("Monthly trend • sample figures", 10, muted, false));
+        addSpace(chartCard, 4);
+        chartCard.addView(new CashFlowChart(this), params(-1, 164));
         root.addView(chartCard);
 
         addSpace(root, 20);
@@ -380,34 +393,49 @@ public class MainActivity extends Activity {
     private class CashFlowChart extends View {
         private final Paint paint = new Paint(3);
         CashFlowChart(Activity context) { super(context); }
-
         @Override protected void onDraw(Canvas canvas) {
             super.onDraw(canvas);
-            float w = getWidth();
-            float h = getHeight();
-            float left = dp(12), right = w - dp(12), top = dp(14), bottom = h - dp(28);
+            float w = getWidth(), h = getHeight();
+            float left = dp(25), right = w - dp(12), top = dp(12), bottom = h - dp(25);
             paint.setStrokeWidth(dp(1));
+            paint.setStyle(Paint.Style.STROKE);
             paint.setColor(Color.rgb(48, 57, 82));
-            for (int i = 0; i < 3; i++) {
-                float y = top + (bottom - top) * i / 2f;
+            for (int i = 0; i < 4; i++) {
+                float y = top + (bottom - top) * i / 3f;
                 canvas.drawLine(left, y, right, y, paint);
             }
-            float[] inc = {0.55f,0.72f,0.62f,0.85f,0.68f,0.92f};
-            float[] exp = {0.32f,0.40f,0.36f,0.50f,0.42f,0.48f};
-            float gap = (right - left) / 6f;
-            for (int i = 0; i < 6; i++) {
-                float x = left + gap * i + gap / 2f;
-                float barW = gap * 0.22f;
-                paint.setColor(cyan);
-                canvas.drawRoundRect(new RectF(x - barW - dp(2), bottom - (bottom-top)*inc[i], x - dp(2), bottom), dp(4), dp(4), paint);
-                paint.setColor(purple);
-                canvas.drawRoundRect(new RectF(x + dp(2), bottom - (bottom-top)*exp[i], x + barW + dp(2), bottom), dp(4), dp(4), paint);
+            float[] income = {0.48f,0.64f,0.57f,0.79f,0.68f,0.92f};
+            float[] expense = {0.26f,0.34f,0.31f,0.45f,0.38f,0.43f};
+            float gap = (right - left) / (income.length - 1);
+            Path incomePath = new Path(), expensePath = new Path();
+            for (int i = 0; i < income.length; i++) {
+                float x = left + gap * i;
+                float iy = bottom - (bottom - top) * income[i];
+                float ey = bottom - (bottom - top) * expense[i];
+                if (i == 0) { incomePath.moveTo(x, iy); expensePath.moveTo(x, ey); }
+                else { incomePath.lineTo(x, iy); expensePath.lineTo(x, ey); }
             }
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(dp(3));
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+            paint.setColor(cyan);
+            canvas.drawPath(incomePath, paint);
+            paint.setColor(purple);
+            canvas.drawPath(expensePath, paint);
+            paint.setStyle(Paint.Style.FILL);
             String[] months = {"JUL","AUG","SEP","OCT","NOV","DEC"};
             paint.setTextSize(dp(9));
-            paint.setColor(muted);
             paint.setTextAlign(Paint.Align.CENTER);
-            for (int i = 0; i < 6; i++) canvas.drawText(months[i], left + gap * i + gap / 2f, h - dp(7), paint);
+            for (int i = 0; i < months.length; i++) {
+                float x = left + gap * i;
+                float iy = bottom - (bottom - top) * income[i];
+                float ey = bottom - (bottom - top) * expense[i];
+                paint.setColor(cyan); canvas.drawCircle(x, iy, dp(3), paint);
+                paint.setColor(purple); canvas.drawCircle(x, ey, dp(3), paint);
+                paint.setColor(muted); canvas.drawText(months[i], x, h - dp(6), paint);
+            }
         }
     }
+}
 }
