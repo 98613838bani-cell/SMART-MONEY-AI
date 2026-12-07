@@ -50,6 +50,16 @@ h2{font-size:19px;margin:25px 0 13px}.grid{display:grid;grid-template-columns:re
 <button class="tile" data-plan="Yearly"><span class="ico">👑</span><strong>₹365 / ବର୍ଷ</strong><small>ବାର୍ଷିକ ପ୍ଲାନ୍</small></button>
 </div>
 <p id="planMessage" class="muted" aria-live="polite">କୌଣସି ପ୍ଲାନ୍ ସକ୍ରିୟ ନାହିଁ। ଏହି ଦରଗୁଡ଼ିକ ପ୍ରସ୍ତାବିତ, ନିଶ୍ଚିତ ନୁହେଁ।</p>
+<div class="card" style="margin-top:12px;background:#101722">
+<strong>ପ୍ରକୃତ ପେମେଣ୍ଟ ଚାଲୁ କରିବା ପୂର୍ବରୁ</strong>
+<ul class="muted">
+<li>ଯୋଗ୍ୟ ବୟସ୍କଙ୍କ ନାମରେ ବୈଧ ବ୍ୟବସାୟ/ମର୍ଚ୍ଚାଣ୍ଟ ଖାତା ଓ KYC।</li>
+<li>ଅନୁମୋଦିତ ପେମେଣ୍ଟ ଗେଟୱେ କିମ୍ବା Google Play Billing ନିୟମ ଯାଞ୍ଚ।</li>
+<li>ସର୍ଭରରେ ପେମେଣ୍ଟ ସତ୍ୟାପନ; କେବଳ ଆପ୍‌ର ବଟନ୍ ଚାପିଲେ ପ୍ରିମିୟମ୍ ଚାଲୁ ହେବ ନାହିଁ।</li>
+<li>ମୂଲ୍ୟ, ଟ୍ୟାକ୍ସ, ରିଫଣ୍ଡ, ସବ୍‌ସ୍କ୍ରିପ୍‌ସନ୍ ବନ୍ଦ କରିବା ଓ ନବୀକରଣ ନିୟମ ସ୍ପଷ୍ଟ ଭାବେ ଦେଖାଇବା।</li>
+</ul>
+<p class="muted">ଏହି ଡେମୋରେ କୌଣସି UPI PIN, OTP, କାର୍ଡ ନମ୍ବର କିମ୍ବା ବ୍ୟାଙ୍କ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ ନାହିଁ। ଏଠାରେ ଟଙ୍କା ଦେବାର କୌଣସି ବ୍ୟବସ୍ଥା ନାହିଁ।</p>
+</div>
 </section>
 <section class="card"><h2 style="margin-top:0">ସେବା ଓ ମୂଲ୍ୟ</h2><p class="muted">ମୌଳିକ ଉପକରଣ ମାଗଣା ରହିବ। ପ୍ରସ୍ତାବିତ ପ୍ରିମିୟମ୍ ମୂଲ୍ୟ ₹1/ଦିନ (₹30/30 ଦିନ; ₹365/ବର୍ଷ) — ଏହା ଏଯାବତ୍ ଚାଲୁ ହୋଇନାହିଁ। AI API, ସର୍ଭର ଓ ପେମେଣ୍ଟ ଖର୍ଚ୍ଚ ଯାଞ୍ଚ ପରେ ମାତ୍ର ଦର ନିଶ୍ଚିତ ହେବ। ଏହି ଡେମୋ କୌଣସି ପେମେଣ୍ଟ ନେଉନାହିଁ।</p></section>
 <div class="footer muted">ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ: ଏହା ଏକ ଫ୍ରଣ୍ଟଏଣ୍ଡ୍ ପ୍ରୋଟୋଟାଇପ୍। ଏଥିରେ ଲାଇଭ୍ AI, ବ୍ୟାଙ୍କିଂ, ସରକାରୀ ଲେନଦେନ କିମ୍ବା ସ୍ୱୟଂଚାଳିତ ମାର୍କେଟିଂ ଯୋଡ଼ାଯାଇନାହିଁ। ଚିକିତ୍ସା, ଆଇନ ଓ ଆର୍ଥିକ ନିଷ୍ପତ୍ତି ପାଇଁ ଯୋଗ୍ୟ ବିଶେଷଜ୍ଞଙ୍କ ସହ ପରାମର୍ଶ କରନ୍ତୁ।</div>
@@ -61,6 +71,6 @@ document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{active=b.data
 document.getElementById("close").onclick=()=>ws.classList.add("hidden");document.getElementById("clear").onclick=()=>{document.getElementById("entry").value="";res.textContent=""};
 document.getElementById("run").onclick=()=>{let v=document.getElementById("entry").value.trim();if(!v){res.textContent="ଦୟାକରି କିଛି ଲେଖନ୍ତୁ।";return}if(active==="calculator"){if(!/^[0-9+\-*/().%\s]+$/.test(v)){res.textContent="କେବଳ ସଂଖ୍ୟା ଓ + − × ÷ ଚିହ୍ନ ବ୍ୟବହାର କରନ୍ତୁ।";return}try{let n=Function('"use strict";return ('+v+')')();res.textContent="ଫଳାଫଳ: "+n}catch(e){res.textContent="ଗଣନା ଯାଞ୍ଚ କରନ୍ତୁ।"}return}if(active==="notes"){localStorage.setItem("onelife-note",v);res.textContent="ଏହି ଡିଭାଇସ୍‌ରେ ନୋଟ୍ ସେଭ୍ ହୋଇଛି।";return}res.textContent="ଏହି ଫିଚର୍ ପାଇଁ ସୁରକ୍ଷିତ AI ସର୍ଭର ସଂଯୋଗ ଆବଶ୍ୟକ। ଏହି ପ୍ରୋଟୋଟାଇପ୍‌ରେ ଲାଇଭ୍ AI ଚାଲୁ ନାହିଁ। ଆପଣଙ୍କ ଲେଖା ସର୍ଭରକୁ ପଠାଯାଇନାହିଁ।"};
 document.getElementById("search").oninput=e=>{let q=e.target.value.toLowerCase();document.querySelectorAll("[data-tool]").forEach(b=>b.style.display=b.innerText.toLowerCase().includes(q)?"":"none")};
-document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.plan;document.getElementById("planMessage").textContent=p+" ପ୍ଲାନ୍ ବାଛାଗଲା। କିନ୍ତୁ ପ୍ରକୃତ ପେମେଣ୍ଟ ଗେଟୱେ, ବ୍ୟବସାୟ ଯାଞ୍ଚ, ସର୍ଭର-ସାଇଡ୍ ପେମେଣ୍ଟ ଯାଞ୍ଚ ଓ ଆବଶ୍ୟକ ଅନୁମତି ଯୋଡ଼ା ହେବା ପର୍ଯ୍ୟନ୍ତ ଟଙ୍କା ଦିଅନ୍ତୁ ନାହିଁ। ଏହି ବଟନ୍ କୌଣସି ପେମେଣ୍ଟ କରୁନାହିଁ।";}));
+document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.plan;document.querySelectorAll("[data-plan]").forEach(x=>x.style.outline="");b.style.outline="2px solid #e7bd62";document.getElementById("planMessage").textContent=p+" ପ୍ଲାନ୍ ଡେମୋ ପାଇଁ ବାଛାଗଲା। ଏହା ସକ୍ରିୟ ସବ୍‌ସ୍କ୍ରିପ୍‌ସନ୍ ନୁହେଁ ଏବଂ କୌଣସି ଟଙ୍କା କଟିବ ନାହିଁ। ପ୍ରକୃତ ପେମେଣ୍ଟ ପୂର୍ବରୁ ଯୋଗ୍ୟ ବୟସ୍କଙ୍କ ମର୍ଚ୍ଚାଣ୍ଟ ସେଟଅପ୍, ଗେଟୱେ ଅନୁମୋଦନ ଓ ସର୍ଭର-ସାଇଡ୍ ସତ୍ୟାପନ ଆବଶ୍ୟକ।";}));
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
