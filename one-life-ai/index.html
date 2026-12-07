@@ -80,6 +80,7 @@ else if(active==="ledger")body.innerHTML='<input id="ledgerDesc" placeholder="�
 else if(active==="voice")body.innerHTML='<textarea id="entry" placeholder="ଭଏସ୍ ନୋଟ୍ ଏଠାରେ ଆସିବ…"></textarea><button id="startVoice" class="secondary" style="margin-top:8px">🎙️ କହିବା ଆରମ୍ଭ</button>';
 else body.innerHTML='<textarea id="entry" placeholder="ଏଠାରେ ଲେଖନ୍ତୁ…"></textarea>';
 if(active==="notes")document.getElementById("entry").value=localStorage.getItem("onelife-note")||"";
+if(active==="invoice")document.getElementById("downloadInvoice").onclick=()=>{if(!invoiceText){makeInvoice();if(!invoiceText)return}const blob=new Blob([invoiceText],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="one-life-demo-invoice.txt";a.click();URL.revokeObjectURL(a.href)};
 if(active==="ledger")renderLedger();
 if(active==="customers")renderCustomers();
 if(active==="reminder")renderReminders();
