@@ -210,7 +210,7 @@ public class MainActivity extends Activity {
     }
 
     private TextView action(String title) {
-        TextView t = label(title, 13, Color.WHITE, true);
+        TextView t = label(title, 13, Color.rgb(76, 34, 111), true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(14), dp(12), dp(14), dp(12));
         t.setBackground(shape(Color.rgb(241, 233, 249), 14));
@@ -268,58 +268,102 @@ public class MainActivity extends Activity {
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setOrientation(LinearLayout.HORIZONTAL);
+        TextView logo = label("S", 25, Color.WHITE, true);
+        logo.setGravity(Gravity.CENTER);
+        logo.setBackground(shape(Color.rgb(104, 43, 164), 15));
+        header.addView(logo, params(48, 48));
         LinearLayout brandBox = column();
-        TextView brand = label("SMART MONEY AI", 22, cyan, true);
-        TextView subtitle = label("PAYMENTS  •  MONEY  •  SAVINGS", 9, muted, true);
-        brandBox.addView(brand);
+        brandBox.setPadding(dp(10), 0, 0, 0);
+        brandBox.addView(label("SMART MONEY AI", 19, Color.rgb(58, 35, 78), true));
         addSpace(brandBox, 3);
-        brandBox.addView(subtitle);
+        brandBox.addView(label("PAYMENTS  •  MONEY  •  SAVINGS", 9, muted, true));
         header.addView(brandBox, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView demo = label("● DEMO", 11, Color.WHITE, true);
-        demo.setPadding(dp(12), dp(7), dp(12), dp(7));
-        demo.setBackground(shape(Color.rgb(103, 61, 168), 20));
-        header.addView(demo);
+        TextView profile = label("●", 18, cyan, true);
+        profile.setGravity(Gravity.CENTER);
+        profile.setBackground(shape(Color.rgb(239, 230, 248), 24));
+        header.addView(profile, params(42, 42));
         root.addView(header);
 
-        addSpace(root, 22);
+        addSpace(root, 18);
+        root.addView(label("Hello! Welcome back", 13, muted, false));
+        addSpace(root, 3);
+        root.addView(label("Your money, made simple", 21, Color.rgb(45, 34, 55), true));
+
+        addSpace(root, 16);
         LinearLayout balance = column();
         balance.setPadding(dp(19), dp(19), dp(19), dp(19));
         GradientDrawable heroBg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Color.rgb(111, 49, 171), Color.rgb(91, 37, 145), Color.rgb(68, 28, 111)});
-        heroBg.setCornerRadius(dp(24));
+        heroBg.setCornerRadius(dp(23));
         heroBg.setStroke(dp(1), Color.rgb(180, 140, 211));
         balance.setBackground(heroBg);
-        balance.addView(label("MY BALANCE  •  DEMO", 12, Color.rgb(199, 222, 242), true));
-        addSpace(balance, 8);
-        balance.addView(label("₹25,000", 36, Color.WHITE, true));
-        addSpace(balance, 5);
-        balance.addView(label("↗  Sample demo balance  •  Not real account data", 11, Color.rgb(238, 222, 255), false));
-        addSpace(balance, 15);
-        TextView viewDetails = action("VIEW MONEY SUMMARY  →");
-        balance.addView(viewDetails);
+        LinearLayout balanceTop = new LinearLayout(this);
+        balanceTop.setGravity(Gravity.CENTER_VERTICAL);
+        balanceTop.addView(label("TOTAL BALANCE  •  DEMO", 12, Color.rgb(238, 222, 255), true), new LinearLayout.LayoutParams(0, -2, 1));
+        TextView demo = label("● DEMO", 10, Color.WHITE, true);
+        demo.setPadding(dp(9), dp(5), dp(9), dp(5));
+        demo.setBackground(shape(Color.rgb(126, 76, 170), 18));
+        balanceTop.addView(demo);
+        balance.addView(balanceTop);
+        addSpace(balance, 10);
+        balance.addView(label("₹25,000", 34, Color.WHITE, true));
+        addSpace(balance, 4);
+        balance.addView(label("Sample balance • Not linked to a bank account", 10, Color.rgb(238, 222, 255), false));
+        addSpace(balance, 17);
+        TextView summary = label("VIEW SUMMARY  →", 11, Color.rgb(76, 34, 111), true);
+        summary.setGravity(Gravity.CENTER);
+        summary.setPadding(dp(13), dp(11), dp(13), dp(11));
+        summary.setBackground(shape(Color.WHITE, 12));
+        summary.setOnClickListener(v -> showMoneyManager());
+        balance.addView(summary);
         root.addView(balance);
 
         addSpace(root, 20);
-        root.addView(label("MONTHLY SUMMARY", 16, Color.WHITE, true));
+        LinearLayout section = new LinearLayout(this);
+        section.setGravity(Gravity.CENTER_VERTICAL);
+        section.addView(label("Money transfers", 17, Color.rgb(45, 34, 55), true), new LinearLayout.LayoutParams(0, -2, 1));
+        section.addView(label("Demo mode", 10, muted, false));
+        root.addView(section);
         addSpace(root, 10);
+        LinearLayout transferRow = new LinearLayout(this);
+        transferRow.setOrientation(LinearLayout.HORIZONTAL);
+        transferRow.addView(serviceTile("➤", "Send Money", cyan), new LinearLayout.LayoutParams(0, -2, 1));
+        transferRow.addView(serviceTile("▣", "Receive", purple), new LinearLayout.LayoutParams(0, -2, 1));
+        transferRow.addView(serviceTile("▦", "Scan QR", cyan), new LinearLayout.LayoutParams(0, -2, 1));
+        transferRow.addView(serviceTile("▤", "History", purple), new LinearLayout.LayoutParams(0, -2, 1));
+        root.addView(transferRow);
 
+        addSpace(root, 18);
+        root.addView(label("Recharge & bill payments", 17, Color.rgb(45, 34, 55), true));
+        addSpace(root, 10);
+        LinearLayout bills = new LinearLayout(this);
+        bills.setOrientation(LinearLayout.HORIZONTAL);
+        bills.addView(serviceTile("📱", "Mobile", cyan), new LinearLayout.LayoutParams(0, -2, 1));
+        bills.addView(serviceTile("💡", "Electricity", purple), new LinearLayout.LayoutParams(0, -2, 1));
+        bills.addView(serviceTile("📺", "DTH", cyan), new LinearLayout.LayoutParams(0, -2, 1));
+        bills.addView(serviceTile("⋯", "More", purple), new LinearLayout.LayoutParams(0, -2, 1));
+        root.addView(bills);
+
+        addSpace(root, 18);
+        root.addView(label("Monthly overview", 17, Color.rgb(45, 34, 55), true));
+        addSpace(root, 9);
         LinearLayout stats = new LinearLayout(this);
         stats.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout income = card("INCOME", "₹18,000", "This month", cyan);
         LinearLayout expense = card("EXPENSES", "₹7,500", "This month", purple);
         LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, -2, 1);
-        half.setMargins(0, 0, dp(7), 0);
+        half.setMargins(0, 0, dp(6), 0);
         stats.addView(income, half);
         LinearLayout.LayoutParams half2 = new LinearLayout.LayoutParams(0, -2, 1);
-        half2.setMargins(dp(7), 0, 0, 0);
+        half2.setMargins(dp(6), 0, 0, 0);
         stats.addView(expense, half2);
         root.addView(stats);
 
-        addSpace(root, 20);
-        root.addView(label("CASH FLOW", 16, Color.WHITE, true));
-        addSpace(root, 8);
+        addSpace(root, 18);
+        root.addView(label("Cash flow", 17, Color.rgb(45, 34, 55), true));
+        addSpace(root, 9);
         LinearLayout chartCard = column();
         chartCard.setPadding(dp(14), dp(12), dp(14), dp(12));
-        chartCard.setBackground(shape(panel, 18));
+        chartCard.setBackground(shape(panel, 17));
         LinearLayout chartLegend = new LinearLayout(this);
         chartLegend.setOrientation(LinearLayout.HORIZONTAL);
         chartLegend.addView(label("● Income", 11, cyan, true));
@@ -330,27 +374,12 @@ public class MainActivity extends Activity {
         addSpace(chartCard, 6);
         chartCard.addView(label("Monthly trend • sample figures", 10, muted, false));
         addSpace(chartCard, 4);
-        chartCard.addView(new CashFlowChart(this), params(-1, 164));
+        chartCard.addView(new CashFlowChart(this), params(-1, 150));
         root.addView(chartCard);
 
-        addSpace(root, 20);
-        root.addView(label("QUICK ACTIONS", 16, Color.WHITE, true));
-        addSpace(root, 10);
-        LinearLayout actions = new LinearLayout(this);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
-        TextView addIncome = action("+  Add Income");
-        TextView addExpense = action("−  Add Expense");
-        LinearLayout.LayoutParams act1 = new LinearLayout.LayoutParams(0, -2, 1);
-        act1.setMargins(0, 0, dp(6), 0);
-        LinearLayout.LayoutParams act2 = new LinearLayout.LayoutParams(0, -2, 1);
-        act2.setMargins(dp(6), 0, 0, 0);
-        actions.addView(addIncome, act1);
-        actions.addView(addExpense, act2);
-        root.addView(actions);
-
-        addSpace(root, 20);
-        root.addView(label("YOUR TOOLS", 16, Color.WHITE, true));
-        addSpace(root, 10);
+        addSpace(root, 18);
+        root.addView(label("Manage your money", 17, Color.rgb(45, 34, 55), true));
+        addSpace(root, 9);
         addTool(root, "Money Manager", "Income and expense tracking", cyan);
         addTool(root, "Savings Goals", "Plan goals and follow progress", purple);
         addTool(root, "Mutual Fund Tracker", "Manual investment notes • Demo only", cyan);
@@ -359,20 +388,26 @@ public class MainActivity extends Activity {
         addTool(root, "RD Tracker", "Recurring deposit notes and maturity date", purple);
         addTool(root, "FD Tracker", "Deposit, interest and maturity notes", cyan);
         addTool(root, "Insurance Tracker", "Premium and renewal date notes • No policy lookup", purple);
-        addTool(root, "Send Money", "PhonePe-style payment preview • Demo only", cyan);
-        addTool(root, "Receive Money", "Simulated receive screen • No real payment", purple);
-        addTool(root, "Scan QR", "QR scan preview • Demo only", cyan);
-        addTool(root, "Transaction History", "View locally saved demo entries", purple);
-        addTool(root, "Payment Voice Demo", "Test a simulated payment received announcement", cyan);
+        addTool(root, "Payment Voice Demo", "Test a simulated received announcement", cyan);
         addTool(root, "AI Money Insights", "Simple insights from demo figures", purple);
 
-        addSpace(root, 18);
         TextView note = label("SAFE DEMO • No real UPI payments, bank connections, live investments or financial advice. All amounts shown are sample data.", 10, muted, false);
         note.setGravity(Gravity.CENTER);
         root.addView(note);
 
+        LinearLayout appShell = column();
+        appShell.setBackgroundColor(bg);
+        appShell.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        LinearLayout bottomNav = new LinearLayout(this);
+        bottomNav.setGravity(Gravity.CENTER);
+        bottomNav.setBackgroundColor(Color.WHITE);
+        bottomNav.setPadding(dp(5), dp(9), dp(5), dp(9));
+        bottomNav.addView(navItem("⌂", "Home", true), new LinearLayout.LayoutParams(0, -2, 1));
+        bottomNav.addView(navItem("▤", "History", false), new LinearLayout.LayoutParams(0, -2, 1));
+        bottomNav.addView(navItem("▣", "Profile", false), new LinearLayout.LayoutParams(0, -2, 1));
+        appShell.addView(bottomNav);
         scroll.addView(root);
-        setContentView(scroll);
+        setContentView(appShell);
     }
 
     @Override protected void onDestroy() {
@@ -396,7 +431,7 @@ public class MainActivity extends Activity {
         item.addView(icon, params(46, 46));
 
         LinearLayout words = column();
-        words.addView(label(title, 15, Color.WHITE, true));
+        words.addView(label(title, 15, Color.rgb(45, 34, 55), true));
         addSpace(words, 4);
         words.addView(label(detail, 11, muted, false));
         LinearLayout.LayoutParams wordParams = new LinearLayout.LayoutParams(0, -2, 1);
@@ -416,6 +451,45 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams p = params(-1, -2);
         p.setMargins(0, 0, 0, dp(9));
         root.addView(item, p);
+    }
+
+
+    private View serviceTile(String symbol, String title, int accent) {
+        LinearLayout tile = column();
+        tile.setGravity(Gravity.CENTER);
+        tile.setPadding(dp(3), dp(10), dp(3), dp(8));
+        TextView icon = label(symbol, 21, accent, true);
+        icon.setGravity(Gravity.CENTER);
+        icon.setBackground(shape(Color.rgb(244, 237, 249), 16));
+        tile.addView(icon, params(48, 48));
+        addSpace(tile, 6);
+        TextView name = label(title, 10, Color.rgb(58, 48, 66), true);
+        name.setGravity(Gravity.CENTER);
+        tile.addView(name);
+        tile.setOnClickListener(v -> {
+            if (title.equals("Send Money")) showPaymentDemo("Send Money");
+            else if (title.equals("Receive")) showPaymentDemo("Receive Money");
+            else if (title.equals("Scan QR")) showPaymentDemo("Scan QR");
+            else if (title.equals("History")) showPaymentDemo("Transaction History");
+            else showDemo(title + " • Demo");
+        });
+        return tile;
+    }
+
+    private View navItem(String symbol, String title, boolean selected) {
+        LinearLayout item = column();
+        item.setGravity(Gravity.CENTER);
+        TextView icon = label(symbol, 20, selected ? cyan : muted, true);
+        icon.setGravity(Gravity.CENTER);
+        item.addView(icon);
+        TextView text = label(title, 10, selected ? cyan : muted, selected);
+        item.addView(text);
+        item.setOnClickListener(v -> {
+            if (title.equals("History")) showPaymentDemo("Transaction History");
+            else if (title.equals("Profile")) showDemo("Profile");
+            else Toast.makeText(this, "Home", Toast.LENGTH_SHORT).show();
+        });
+        return item;
     }
 
     private class CashFlowChart extends View {
