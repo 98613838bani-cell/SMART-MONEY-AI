@@ -25,11 +25,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends Activity {
-    private final int bg = Color.rgb(15, 8, 31);
-    private final int panel = Color.rgb(31, 20, 49);
-    private final int cyan = Color.rgb(124, 72, 224);
-    private final int purple = Color.rgb(202, 164, 255);
-    private final int muted = Color.rgb(155, 166, 190);
+    private final int bg = Color.rgb(246, 243, 250);
+    private final int panel = Color.rgb(255, 255, 255);
+    private final int cyan = Color.rgb(95, 37, 159);
+    private final int purple = Color.rgb(142, 68, 173);
+    private final int muted = Color.rgb(112, 105, 120);
     private SharedPreferences recordsStore;
     private final List<String> records = new ArrayList<>();
     private final List<String> trackerRecords = new ArrayList<>();
@@ -73,7 +73,7 @@ public class MainActivity extends Activity {
         box.setPadding(dp(16), dp(15), dp(16), dp(15));
         box.setBackground(shape(panel, 18));
         TextView a = label(title, 12, muted, true);
-        TextView b = label(value, 23, Color.WHITE, true);
+        TextView b = label(value, 23, Color.rgb(39, 31, 48), true);
         TextView c = label(detail, 11, accent, false);
         box.addView(a);
         addSpace(box, 7);
@@ -213,7 +213,7 @@ public class MainActivity extends Activity {
         TextView t = label(title, 13, Color.WHITE, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(14), dp(12), dp(14), dp(12));
-        t.setBackground(shape(Color.rgb(55, 36, 83), 14));
+        t.setBackground(shape(Color.rgb(241, 233, 249), 14));
         t.setOnClickListener(v -> {
             if (title.contains("Income")) showAmountDialog("Add Income", "Income");
             else if (title.contains("Expense")) showAmountDialog("Add Expense", "Expense");
@@ -263,7 +263,7 @@ public class MainActivity extends Activity {
         scroll.setBackgroundColor(bg);
 
         LinearLayout root = column();
-        root.setPadding(dp(20), dp(20), dp(20), dp(24));
+        root.setPadding(dp(16), dp(16), dp(16), dp(24));
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
@@ -284,22 +284,22 @@ public class MainActivity extends Activity {
         addSpace(root, 22);
         LinearLayout balance = column();
         balance.setPadding(dp(19), dp(19), dp(19), dp(19));
-        GradientDrawable heroBg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Color.rgb(91, 42, 166), Color.rgb(58, 31, 111), Color.rgb(34, 22, 61)});
+        GradientDrawable heroBg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Color.rgb(111, 49, 171), Color.rgb(91, 37, 145), Color.rgb(68, 28, 111)});
         heroBg.setCornerRadius(dp(24));
-        heroBg.setStroke(dp(1), Color.rgb(151, 105, 224));
+        heroBg.setStroke(dp(1), Color.rgb(180, 140, 211));
         balance.setBackground(heroBg);
-        balance.addView(label("MY BALANCE  •  DEMO OVERVIEW", 12, Color.rgb(199, 222, 242), true));
+        balance.addView(label("MY BALANCE  •  DEMO", 12, Color.rgb(199, 222, 242), true));
         addSpace(balance, 8);
         balance.addView(label("₹25,000", 36, Color.WHITE, true));
         addSpace(balance, 5);
-        balance.addView(label("↗  Sample demo balance  •  Not real account data", 11, Color.rgb(155, 244, 222), false));
+        balance.addView(label("↗  Sample demo balance  •  Not real account data", 11, Color.rgb(238, 222, 255), false));
         addSpace(balance, 15);
         TextView viewDetails = action("VIEW MONEY SUMMARY  →");
         balance.addView(viewDetails);
         root.addView(balance);
 
         addSpace(root, 20);
-        root.addView(label("MONTHLY OVERVIEW", 16, Color.WHITE, true));
+        root.addView(label("MONTHLY SUMMARY", 16, Color.WHITE, true));
         addSpace(root, 10);
 
         LinearLayout stats = new LinearLayout(this);
@@ -334,7 +334,7 @@ public class MainActivity extends Activity {
         root.addView(chartCard);
 
         addSpace(root, 20);
-        root.addView(label("PAYMENT SHORTCUTS", 16, Color.WHITE, true));
+        root.addView(label("QUICK ACTIONS", 16, Color.WHITE, true));
         addSpace(root, 10);
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
@@ -392,7 +392,7 @@ public class MainActivity extends Activity {
 
         TextView icon = label(iconFor(title), 21, accent, true);
         icon.setGravity(Gravity.CENTER);
-        icon.setBackground(shape(Color.rgb(48, 32, 72), 13));
+        icon.setBackground(shape(Color.rgb(245, 238, 250), 13));
         item.addView(icon, params(46, 46));
 
         LinearLayout words = column();
@@ -427,7 +427,7 @@ public class MainActivity extends Activity {
             float left = dp(25), right = w - dp(12), top = dp(12), bottom = h - dp(25);
             paint.setStrokeWidth(dp(1));
             paint.setStyle(Paint.Style.STROKE);
-            paint.setColor(Color.rgb(48, 57, 82));
+            paint.setColor(Color.rgb(230, 224, 235));
             for (int i = 0; i < 4; i++) {
                 float y = top + (bottom - top) * i / 3f;
                 canvas.drawLine(left, y, right, y, paint);
