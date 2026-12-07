@@ -17,6 +17,9 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends Activity {
     private final int bg = Color.rgb(8, 11, 24);
@@ -24,6 +27,8 @@ public class MainActivity extends Activity {
     private final int cyan = Color.rgb(62, 220, 255);
     private final int purple = Color.rgb(157, 105, 255);
     private final int muted = Color.rgb(155, 166, 190);
+    private SharedPreferences recordsStore;
+    private final List<String> records = new ArrayList<>();
 
     private int dp(float v) { return (int)(v * getResources().getDisplayMetrics().density + 0.5f); }
 
@@ -72,6 +77,28 @@ public class MainActivity extends Activity {
         return box;
     }
 
+    private void saveRecord(String kind, String amount) {
+        String entry = kind + " | ₹" + amount;
+        records.add(0, entry);
+        StringBuilder saved = new StringBuilder();
+        for (String item : records) saved.append(item.replace("\n", " ")).append("\n");
+        recordsStore.edit().putString("records", saved.toString()).apply();
+        Toast.makeText(this, entry + " saved on this device (Demo)", Toast.LENGTH_LONG).show();
+    }
+
+    private void showMoneyManager() {
+        StringBuilder history = new StringBuilder();
+        if (records.isEmpty()) history.append("No saved records yet.\nAdd a sample income or expense to begin.");
+        else for (String item : records) history.append("• ").append(item).append("\n");
+        new AlertDialog.Builder(this)
+            .setTitle("Money Manager • Saved on this device")
+            .setMessage(history.toString())
+            .setPositiveButton("Add Income", (d, w) -> showAmountDialog("Add Income", "Income"))
+            .setNeutralButton("Add Expense", (d, w) -> showAmountDialog("Add Expense", "Expense"))
+            .setNegativeButton("Close", null)
+            .show();
+    }
+
     private void showAmountDialog(String heading, String kind) {
         EditText input = new EditText(this);
         input.setHint("Enter sample amount (₹)");
@@ -86,7 +113,7 @@ public class MainActivity extends Activity {
                 if (amount.isEmpty()) {
                     Toast.makeText(this, "Please enter an amount", Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(this, kind + " ₹" + amount + " recorded for this demo.", Toast.LENGTH_LONG).show();
+                    saveRecord(kind, amount);
                 }
             }).show();
     }
@@ -126,6 +153,11 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        recordsStore = getSharedPreferences("smart_money_demo_records", MODE_PRIVATE);
+        String savedRecords = recordsStore.getString("records", "");
+        if (savedRecords != null && !savedRecords.isEmpty()) {
+            for (String line : savedRecords.split("\\n")) if (!line.trim().isEmpty()) records.add(line.trim());
+        }
         getWindow().setStatusBarColor(bg);
         getWindow().setNavigationBarColor(bg);
 
@@ -237,7 +269,7 @@ public class MainActivity extends Activity {
         TextView arrow = label("›", 26, accent, true);
         item.addView(arrow);
         item.setOnClickListener(v -> {
-            if (title.equals("Money Manager")) showAmountDialog("Add a record", "Income or Expense");
+            if (title.equals("Money Manager")) showMoneyManager();
             else if (title.equals("Savings Goals")) showGoalDialog();
             else showDemo(title);
         });
