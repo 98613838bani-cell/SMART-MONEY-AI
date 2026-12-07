@@ -26,10 +26,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends Activity {
-    private final int bg = Color.rgb(8, 10, 18);
-    private final int panel = Color.rgb(20, 24, 39);
-    private final int cyan = Color.rgb(34, 211, 238);
-    private final int purple = Color.rgb(168, 85, 247);
+    private final int bg = Color.rgb(5, 7, 12);
+    private final int panel = Color.rgb(18, 21, 29);
+    private final int cyan = Color.rgb(245, 190, 70);
+    private final int purple = Color.rgb(198, 142, 58);
     private final int muted = Color.rgb(157, 169, 190);
     private SharedPreferences recordsStore;
     private final List<String> records = new ArrayList<>();
@@ -226,10 +226,10 @@ public class MainActivity extends Activity {
     }
 
     private TextView action(String title) {
-        TextView t = label(title, 13, Color.rgb(34, 211, 238), true);
+        TextView t = label(title, 13, Color.rgb(245, 190, 70), true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(14), dp(12), dp(14), dp(12));
-        t.setBackground(shape(Color.rgb(28, 35, 55), 14));
+        t.setBackground(shape(Color.rgb(31, 29, 24), 14));
         t.setOnClickListener(v -> {
             if (title.contains("Income")) showAmountDialog("Add Income", "Income");
             else if (title.contains("Expense")) showAmountDialog("Add Expense", "Expense");
@@ -286,38 +286,38 @@ public class MainActivity extends Activity {
         header.setOrientation(LinearLayout.HORIZONTAL);
         TextView logo = label("S", 25, Color.WHITE, true);
         logo.setGravity(Gravity.CENTER);
-        logo.setBackground(shape(Color.rgb(104, 43, 164), 15));
+        logo.setBackground(shape(Color.rgb(145, 100, 28), 15));
         header.addView(logo, params(48, 48));
         LinearLayout brandBox = column();
         brandBox.setPadding(dp(10), 0, 0, 0);
         brandBox.addView(label("SMART MONEY AI", 19, Color.rgb(245, 247, 255), true));
         addSpace(brandBox, 3);
-        brandBox.addView(label("PAYMENTS  •  MONEY  •  SAVINGS", 9, muted, true));
+        brandBox.addView(label("TRACKING  •  GOALS  •  INSIGHTS", 9, muted, true));
         header.addView(brandBox, new LinearLayout.LayoutParams(0, -2, 1));
         TextView profile = label("●", 18, cyan, true);
         profile.setGravity(Gravity.CENTER);
-        profile.setBackground(shape(Color.rgb(28, 35, 55), 24));
+        profile.setBackground(shape(Color.rgb(31, 29, 24), 24));
         header.addView(profile, params(42, 42));
         root.addView(header);
 
         addSpace(root, 18);
         root.addView(label("Hello! Welcome back", 13, muted, false));
         addSpace(root, 3);
-        root.addView(label("Your money, made simple", 21, Color.rgb(245, 247, 255), true));
+        root.addView(label("A smarter way to track your money", 21, Color.rgb(245, 247, 255), true));
 
         addSpace(root, 16);
         LinearLayout balance = column();
         balance.setPadding(dp(19), dp(19), dp(19), dp(19));
-        GradientDrawable heroBg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Color.rgb(124, 58, 237), Color.rgb(67, 56, 202), Color.rgb(15, 23, 42)});
+        GradientDrawable heroBg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Color.rgb(92, 65, 20), Color.rgb(42, 34, 22), Color.rgb(12, 15, 22)});
         heroBg.setCornerRadius(dp(23));
-        heroBg.setStroke(dp(1), Color.rgb(34, 211, 238));
+        heroBg.setStroke(dp(1), Color.rgb(245, 190, 70));
         balance.setBackground(heroBg);
         LinearLayout balanceTop = new LinearLayout(this);
         balanceTop.setGravity(Gravity.CENTER_VERTICAL);
-        balanceTop.addView(label("TOTAL BALANCE  •  DEMO", 12, Color.rgb(224, 231, 255), true), new LinearLayout.LayoutParams(0, -2, 1));
+        balanceTop.addView(label("OVERVIEW BALANCE  •  DEMO", 12, Color.rgb(224, 231, 255), true), new LinearLayout.LayoutParams(0, -2, 1));
         TextView demo = label("● DEMO", 10, Color.WHITE, true);
         demo.setPadding(dp(9), dp(5), dp(9), dp(5));
-        demo.setBackground(shape(Color.rgb(30, 41, 65), 18));
+        demo.setBackground(shape(Color.rgb(37, 33, 25), 18));
         balanceTop.addView(demo);
         balance.addView(balanceTop);
         addSpace(balance, 10);
@@ -325,7 +325,7 @@ public class MainActivity extends Activity {
         addSpace(balance, 4);
         balance.addView(label("Sample balance • Not linked to a bank account", 10, Color.rgb(224, 231, 255), false));
         addSpace(balance, 17);
-        TextView summary = label("VIEW SUMMARY  →", 11, Color.rgb(34, 211, 238), true);
+        TextView summary = label("VIEW SUMMARY  →", 11, Color.rgb(245, 190, 70), true);
         summary.setGravity(Gravity.CENTER);
         summary.setPadding(dp(13), dp(11), dp(13), dp(11));
         summary.setBackground(shape(Color.WHITE, 12));
@@ -347,7 +347,7 @@ public class MainActivity extends Activity {
         bankTop.setGravity(Gravity.CENTER_VERTICAL);
         TextView bankGlyph = label("🏦", 25, cyan, true);
         bankGlyph.setGravity(Gravity.CENTER);
-        bankGlyph.setBackground(shape(Color.rgb(30, 41, 65), 14));
+        bankGlyph.setBackground(shape(Color.rgb(37, 33, 25), 14));
         bankTop.addView(bankGlyph, params(50, 50));
         LinearLayout bankCopy = column();
         bankCopy.setPadding(dp(11), 0, 0, 0);
@@ -367,7 +367,7 @@ public class MainActivity extends Activity {
         addSpace(bankPanel, 7);
         bankPanel.addView(bankCard("Punjab National Bank", "PNB", cyan));
         addSpace(bankPanel, 10);
-        TextView discover = label("CHECK BANKS  →", 11, Color.rgb(8, 10, 18), true);
+        TextView discover = label("CHECK BANKS  →", 11, Color.rgb(5, 7, 12), true);
         discover.setGravity(Gravity.CENTER);
         discover.setPadding(dp(12), dp(12), dp(12), dp(12));
         discover.setBackground(shape(cyan, 12));
@@ -430,7 +430,7 @@ public class MainActivity extends Activity {
         chartLegend.addView(label("● Expense", 11, purple, true), legendGap);
         chartCard.addView(chartLegend);
         addSpace(chartCard, 6);
-        chartCard.addView(label("Monthly trend • sample figures", 10, muted, false));
+        chartCard.addView(label("Monthly trend • sample data", 10, muted, false));
         addSpace(chartCard, 4);
         chartCard.addView(new CashFlowChart(this), params(-1, 150));
         root.addView(chartCard);
@@ -459,7 +459,7 @@ public class MainActivity extends Activity {
         appShell.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout bottomNav = new LinearLayout(this);
         bottomNav.setGravity(Gravity.CENTER);
-        bottomNav.setBackgroundColor(Color.rgb(14, 18, 31));
+        bottomNav.setBackgroundColor(Color.rgb(10, 12, 17));
         bottomNav.setPadding(dp(5), dp(9), dp(5), dp(9));
         bottomNav.addView(navItem("⌂", "Home", true), new LinearLayout.LayoutParams(0, -2, 1));
         bottomNav.addView(navItem("▤", "History", false), new LinearLayout.LayoutParams(0, -2, 1));
@@ -486,7 +486,7 @@ public class MainActivity extends Activity {
 
         TextView icon = label(iconFor(title), 21, accent, true);
         icon.setGravity(Gravity.CENTER);
-        icon.setBackground(shape(Color.rgb(30, 41, 65), 13));
+        icon.setBackground(shape(Color.rgb(37, 33, 25), 13));
         item.addView(icon, params(46, 46));
 
         LinearLayout words = column();
@@ -518,10 +518,10 @@ public class MainActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(10), dp(9), dp(10), dp(9));
-        row.setBackground(shape(Color.rgb(29, 35, 53), 13));
+        row.setBackground(shape(Color.rgb(29, 28, 25), 13));
         TextView badge = label(shortName, 10, accent, true);
         badge.setGravity(Gravity.CENTER);
-        badge.setBackground(shape(Color.rgb(42, 48, 70), 10));
+        badge.setBackground(shape(Color.rgb(48, 41, 29), 10));
         row.addView(badge, params(48, 38));
         TextView name = label(bankName, 12, Color.rgb(240, 244, 255), true);
         LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(0, -2, 1);
@@ -547,7 +547,7 @@ public class MainActivity extends Activity {
         tile.setPadding(dp(3), dp(10), dp(3), dp(8));
         TextView icon = label(symbol, 21, accent, true);
         icon.setGravity(Gravity.CENTER);
-        icon.setBackground(shape(Color.rgb(30, 41, 65), 16));
+        icon.setBackground(shape(Color.rgb(37, 33, 25), 16));
         tile.addView(icon, params(48, 48));
         addSpace(tile, 6);
         TextView name = label(title, 10, Color.rgb(235, 241, 255), true);
