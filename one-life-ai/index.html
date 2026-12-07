@@ -35,6 +35,22 @@ h2{font-size:19px;margin:25px 0 13px}.grid{display:grid;grid-template-columns:re
 <button class="tile" data-tool="ideas"><span class="ico">💡</span><strong>ଆଇଡିଆ ସହାୟକ</strong><small>ଯୋଜନା ଓ ସୃଜନଶୀଳତା</small></button>
 </section>
 <section class="card hidden" id="workspace"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="toolTitle" style="margin:0">ଉପକରଣ</h2><button class="secondary" id="close">ବନ୍ଦ</button></div><p id="toolHint" class="muted"></p><div id="toolBody"></div><div class="row" style="margin-top:10px"><button id="run">ପ୍ରସ୍ତୁତ କରନ୍ତୁ</button><button class="secondary" id="clear">ସଫା କରନ୍ତୁ</button></div><div id="result" class="result"></div></section>
+<section class="card" id="billing">
+<h2 style="margin-top:0">💳 ପେମେଣ୍ଟ ଓ ସବ୍‌ସ୍କ୍ରିପ୍‌ସନ୍</h2>
+<p class="muted">ଏହା କେବଳ ଡେମୋ ଡ୍ୟାସବୋର୍ଡ। ଏଠାରେ ପ୍ରକୃତ ଟଙ୍କା ଦେବା କିମ୍ବା ଗ୍ରହଣ କରିବା ସମ୍ଭବ ନୁହେଁ।</p>
+<div class="grid">
+<div class="tile"><small>ବର୍ତ୍ତମାନ ପ୍ଲାନ୍</small><strong id="planStatus">Free / ମାଗଣା</strong></div>
+<div class="tile"><small>ପେମେଣ୍ଟ ସ୍ଥିତି</small><strong>Gateway ଯୋଡ଼ାଯାଇନାହିଁ</strong></div>
+<div class="tile"><small>ପରବର୍ତ୍ତୀ ନବୀକରଣ</small><strong>—</strong></div>
+</div>
+<h2>ପ୍ରସ୍ତାବିତ ପ୍ଲାନ୍</h2>
+<div class="grid">
+<button class="tile" data-plan="Daily"><span class="ico">🌱</span><strong>₹1 / ଦିନ</strong><small>ଦୈନିକ ପ୍ଲାନ୍</small></button>
+<button class="tile" data-plan="Monthly"><span class="ico">⭐</span><strong>₹30 / ମାସ</strong><small>୩୦ ଦିନ ପାଇଁ</small></button>
+<button class="tile" data-plan="Yearly"><span class="ico">👑</span><strong>₹365 / ବର୍ଷ</strong><small>ବାର୍ଷିକ ପ୍ଲାନ୍</small></button>
+</div>
+<p id="planMessage" class="muted" aria-live="polite">କୌଣସି ପ୍ଲାନ୍ ସକ୍ରିୟ ନାହିଁ। ଏହି ଦରଗୁଡ଼ିକ ପ୍ରସ୍ତାବିତ, ନିଶ୍ଚିତ ନୁହେଁ।</p>
+</section>
 <section class="card"><h2 style="margin-top:0">ସେବା ଓ ମୂଲ୍ୟ</h2><p class="muted">ମୌଳିକ ଉପକରଣ ମାଗଣା ରହିବ। ପ୍ରସ୍ତାବିତ ପ୍ରିମିୟମ୍ ମୂଲ୍ୟ ₹1/ଦିନ (₹30/30 ଦିନ; ₹365/ବର୍ଷ) — ଏହା ଏଯାବତ୍ ଚାଲୁ ହୋଇନାହିଁ। AI API, ସର୍ଭର ଓ ପେମେଣ୍ଟ ଖର୍ଚ୍ଚ ଯାଞ୍ଚ ପରେ ମାତ୍ର ଦର ନିଶ୍ଚିତ ହେବ। ଏହି ଡେମୋ କୌଣସି ପେମେଣ୍ଟ ନେଉନାହିଁ।</p></section>
 <div class="footer muted">ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ: ଏହା ଏକ ଫ୍ରଣ୍ଟଏଣ୍ଡ୍ ପ୍ରୋଟୋଟାଇପ୍। ଏଥିରେ ଲାଇଭ୍ AI, ବ୍ୟାଙ୍କିଂ, ସରକାରୀ ଲେନଦେନ କିମ୍ବା ସ୍ୱୟଂଚାଳିତ ମାର୍କେଟିଂ ଯୋଡ଼ାଯାଇନାହିଁ। ଚିକିତ୍ସା, ଆଇନ ଓ ଆର୍ଥିକ ନିଷ୍ପତ୍ତି ପାଇଁ ଯୋଗ୍ୟ ବିଶେଷଜ୍ଞଙ୍କ ସହ ପରାମର୍ଶ କରନ୍ତୁ।</div>
 </main>
@@ -45,5 +61,6 @@ document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{active=b.data
 document.getElementById("close").onclick=()=>ws.classList.add("hidden");document.getElementById("clear").onclick=()=>{document.getElementById("entry").value="";res.textContent=""};
 document.getElementById("run").onclick=()=>{let v=document.getElementById("entry").value.trim();if(!v){res.textContent="ଦୟାକରି କିଛି ଲେଖନ୍ତୁ।";return}if(active==="calculator"){if(!/^[0-9+\-*/().%\s]+$/.test(v)){res.textContent="କେବଳ ସଂଖ୍ୟା ଓ + − × ÷ ଚିହ୍ନ ବ୍ୟବହାର କରନ୍ତୁ।";return}try{let n=Function('"use strict";return ('+v+')')();res.textContent="ଫଳାଫଳ: "+n}catch(e){res.textContent="ଗଣନା ଯାଞ୍ଚ କରନ୍ତୁ।"}return}if(active==="notes"){localStorage.setItem("onelife-note",v);res.textContent="ଏହି ଡିଭାଇସ୍‌ରେ ନୋଟ୍ ସେଭ୍ ହୋଇଛି।";return}res.textContent="ଏହି ଫିଚର୍ ପାଇଁ ସୁରକ୍ଷିତ AI ସର୍ଭର ସଂଯୋଗ ଆବଶ୍ୟକ। ଏହି ପ୍ରୋଟୋଟାଇପ୍‌ରେ ଲାଇଭ୍ AI ଚାଲୁ ନାହିଁ। ଆପଣଙ୍କ ଲେଖା ସର୍ଭରକୁ ପଠାଯାଇନାହିଁ।"};
 document.getElementById("search").oninput=e=>{let q=e.target.value.toLowerCase();document.querySelectorAll("[data-tool]").forEach(b=>b.style.display=b.innerText.toLowerCase().includes(q)?"":"none")};
+document.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.plan;document.getElementById("planMessage").textContent=p+" ପ୍ଲାନ୍ ବାଛାଗଲା। କିନ୍ତୁ ପ୍ରକୃତ ପେମେଣ୍ଟ ଗେଟୱେ, ବ୍ୟବସାୟ ଯାଞ୍ଚ, ସର୍ଭର-ସାଇଡ୍ ପେମେଣ୍ଟ ଯାଞ୍ଚ ଓ ଆବଶ୍ୟକ ଅନୁମତି ଯୋଡ଼ା ହେବା ପର୍ଯ୍ୟନ୍ତ ଟଙ୍କା ଦିଅନ୍ତୁ ନାହିଁ। ଏହି ବଟନ୍ କୌଣସି ପେମେଣ୍ଟ କରୁନାହିଁ।";}));
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
