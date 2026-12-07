@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="or">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10"><meta name="description" content="ONE LIFE AI — everyday tools for learning, work, business and life.">
+<link rel="manifest" href="manifest.json">
+<title>ONE LIFE AI</title>
+<style>
+:root{--bg:#090b10;--panel:#141923;--panel2:#1b2230;--gold:#e7bd62;--muted:#9ba6b7;--line:#2a3342;--text:#f5f6f8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#202538 0,#090b10 55%);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Oriya",sans-serif}
+header{padding:22px max(18px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.5px}.brand b{color:var(--gold)}.sub{color:var(--muted);font-size:12px}
+main{max-width:1100px;margin:auto;padding:22px 18px 50px}.hero{background:linear-gradient(120deg,#222b3c,#171c27 60%,#332a1a);border:1px solid #4b422f;border-radius:22px;padding:24px;margin-bottom:20px}.hero h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px)}.hero p{color:#d1d6df;line-height:1.6;margin:0 0 16px}.pill{display:inline-block;color:#17130b;background:var(--gold);padding:7px 12px;border-radius:99px;font-weight:700;font-size:12px}
+.search{width:100%;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:13px;color:white;font-size:16px;margin:0 0 20px}
+h2{font-size:19px;margin:25px 0 13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.tile{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:var(--text);min-height:112px;cursor:pointer}.tile:active{transform:scale(.98)}.ico{font-size:25px;display:block;margin-bottom:8px}.tile strong{display:block}.tile small{color:var(--muted);display:block;margin-top:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin-top:14px}.row{display:flex;gap:9px;flex-wrap:wrap}button,.btn{background:var(--gold);color:#17130b;border:0;border-radius:11px;padding:11px 15px;font-weight:750;cursor:pointer}.secondary{background:#252e3d;color:var(--text);border:1px solid var(--line)}textarea,input,select{background:#0c111a;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;font:inherit}textarea{min-height:100px;resize:vertical}.muted{color:var(--muted);font-size:13px;line-height:1.6}.result{white-space:pre-wrap;line-height:1.65;margin-top:12px;color:#e8eaf0}.hidden{display:none}.footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+</style></head>
+<body>
+<header><div><div class="brand">ONE LIFE <b>AI</b></div><div class="sub">One app. Everyday help.</div></div><span class="pill">DAILY TOOLKIT</span></header>
+<main>
+<section class="hero"><span class="pill">ସମସ୍ତଙ୍କ ପାଇଁ ଦୈନନ୍ଦିନ ସହାୟକ</span><h1>ଆପଣଙ୍କ ଦିନର କାମ, ଗୋଟିଏ ସ୍ଥାନରେ।</h1><p>ପଢ଼ା, କାମ, ବ୍ୟବସାୟ ଓ ଦୈନନ୍ଦିନ ଜୀବନ ପାଇଁ ସହଜ ଡିଜିଟାଲ୍ ଉପକରଣ।</p><span class="muted">ପ୍ରଥମ ପ୍ରୋଟୋଟାଇପ୍ • ଡେମୋ ମୋଡ୍</span></section>
+<input id="search" class="search" placeholder="🔎 ଉପକରଣ ଖୋଜନ୍ତୁ…" aria-label="Search tools">
+<h2>ଦୈନନ୍ଦିନ ଉପକରଣ</h2><section class="grid" id="tools">
+<button class="tile" data-tool="notes"><span class="ico">📝</span><strong>ନୋଟ୍</strong><small>ତୁରନ୍ତ ଲେଖନ୍ତୁ</small></button>
+<button class="tile" data-tool="calculator"><span class="ico">🧮</span><strong>କ୍ୟାଲକୁଲେଟର</strong><small>ସହଜ ହିସାବ</small></button>
+<button class="tile" data-tool="translate"><span class="ico">🌐</span><strong>ଅନୁବାଦ</strong><small>ଭାଷା ସହାୟତା</small></button>
+<button class="tile" data-tool="letter"><span class="ico">✉️</span><strong>ଚିଠି ଲେଖନ</strong><small>ଆବେଦନ ଓ ଇମେଲ୍</small></button>
+<button class="tile" data-tool="study"><span class="ico">📚</span><strong>ପଢ଼ା ସହାୟକ</strong><small>ବିଷୟ ବୁଝନ୍ତୁ</small></button>
+<button class="tile" data-tool="business"><span class="ico">🏪</span><strong>ବ୍ୟବସାୟ</strong><small>ବିକ୍ରି ଓ ଖର୍ଚ୍ଚ ନୋଟ୍</small></button>
+<button class="tile" data-tool="work"><span class="ico">💼</span><strong>ଚାକିରି ଓ କାମ</strong><small>CV ଓ ମିଟିଂ ନୋଟ୍</small></button>
+<button class="tile" data-tool="planner"><span class="ico">📅</span><strong>ଦୈନିକ ଯୋଜନା</strong><small>କାମର ତାଲିକା</small></button>
+<button class="tile" data-tool="health"><span class="ico">💚</span><strong>ସ୍ୱାସ୍ଥ୍ୟ ସୂଚନା</strong><small>ସାଧାରଣ ଜ୍ଞାନ</small></button>
+<button class="tile" data-tool="civic"><span class="ico">🏛️</span><strong>ନାଗରିକ ସୂଚନା</strong><small>ସରକାରୀ ସେବା ଖୋଜା</small></button>
+<button class="tile" data-tool="public"><span class="ico">🗳️</span><strong>ସାର୍ବଜନୀନ ତଥ୍ୟ</strong><small>ନିରପେକ୍ଷ ନୀତି ସୂଚନା</small></button>
+<button class="tile" data-tool="ideas"><span class="ico">💡</span><strong>ଆଇଡିଆ ସହାୟକ</strong><small>ଯୋଜନା ଓ ସୃଜନଶୀଳତା</small></button>
+</section>
+<section class="card hidden" id="workspace"><div class="row" style="justify-content:space-between;align-items:center"><h2 id="toolTitle" style="margin:0">ଉପକରଣ</h2><button class="secondary" id="close">ବନ୍ଦ</button></div><p id="toolHint" class="muted"></p><div id="toolBody"></div><div class="row" style="margin-top:10px"><button id="run">ପ୍ରସ୍ତୁତ କରନ୍ତୁ</button><button class="secondary" id="clear">ସଫା କରନ୍ତୁ</button></div><div id="result" class="result"></div></section>
+<section class="card"><h2 style="margin-top:0">ସେବା ଓ ମୂଲ୍ୟ</h2><p class="muted">ମୌଳିକ ଉପକରଣ ମାଗଣା ରହିବ। ପ୍ରସ୍ତାବିତ ପ୍ରିମିୟମ୍ ମୂଲ୍ୟ ₹1/ଦିନ (₹30/30 ଦିନ; ₹365/ବର୍ଷ) — ଏହା ଏଯାବତ୍ ଚାଲୁ ହୋଇନାହିଁ। AI API, ସର୍ଭର ଓ ପେମେଣ୍ଟ ଖର୍ଚ୍ଚ ଯାଞ୍ଚ ପରେ ମାତ୍ର ଦର ନିଶ୍ଚିତ ହେବ। ଏହି ଡେମୋ କୌଣସି ପେମେଣ୍ଟ ନେଉନାହିଁ।</p></section>
+<div class="footer muted">ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ: ଏହା ଏକ ଫ୍ରଣ୍ଟଏଣ୍ଡ୍ ପ୍ରୋଟୋଟାଇପ୍। ଏଥିରେ ଲାଇଭ୍ AI, ବ୍ୟାଙ୍କିଂ, ସରକାରୀ ଲେନଦେନ କିମ୍ବା ସ୍ୱୟଂଚାଳିତ ମାର୍କେଟିଂ ଯୋଡ଼ାଯାଇନାହିଁ। ଚିକିତ୍ସା, ଆଇନ ଓ ଆର୍ଥିକ ନିଷ୍ପତ୍ତି ପାଇଁ ଯୋଗ୍ୟ ବିଶେଷଜ୍ଞଙ୍କ ସହ ପରାମର୍ଶ କରନ୍ତୁ।</div>
+</main>
+<script>
+const labels={notes:["ନୋଟ୍","ଆପଣଙ୍କ ନୋଟ୍ ଏଠାରେ ଲେଖନ୍ତୁ।"],calculator:["କ୍ୟାଲକୁଲେଟର","ଏକ ସରଳ ଗଣିତ ଅଭିବ୍ୟକ୍ତି ଦିଅନ୍ତୁ (ଉଦାହରଣ: 125*4)।"],translate:["ଅନୁବାଦ","ଅନୁବାଦ ପାଇଁ ଟେକ୍ସଟ୍ ଲେଖନ୍ତୁ। ଏହି ଡେମୋ ଅନୁବାଦ କରେନାହିଁ; ଲାଇଭ୍ AI ସଂଯୋଗ ପରେ ହେବ।"],letter:["ଚିଠି ଲେଖନ","ଚିଠିର ବିଷୟ ଓ ମୁଖ୍ୟ ପଏଣ୍ଟ ଲେଖନ୍ତୁ।"],study:["ପଢ଼ା ସହାୟକ","କେଉଁ ବିଷୟ ବୁଝିବାକୁ ଚାହୁଁଛନ୍ତି ଲେଖନ୍ତୁ।"],business:["ବ୍ୟବସାୟ ନୋଟ୍","ଆଜିର ବିକ୍ରି/ଖର୍ଚ୍ଚ ବିବରଣୀ ଲେଖନ୍ତୁ।"],work:["ଚାକିରି ଓ କାମ","CV, ମିଟିଂ କିମ୍ବା କାମ ସମ୍ବନ୍ଧୀୟ ଆବଶ୍ୟକତା ଲେଖନ୍ତୁ।"],planner:["ଦୈନିକ ଯୋଜନା","ଆଜି କରିବାକୁ ଥିବା କାମଗୁଡ଼ିକ ଲେଖନ୍ତୁ।"],health:["ସ୍ୱାସ୍ଥ୍ୟ ସୂଚନା","କେଉଁ ସାଧାରଣ ସ୍ୱାସ୍ଥ୍ୟ ବିଷୟରେ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି? ଏହା ଡାକ୍ତରୀ ପରାମର୍ଶ ନୁହେଁ।"],civic:["ନାଗରିକ ସୂଚନା","କେଉଁ ସରକାରୀ ସେବା/ଯୋଜନା ବିଷୟରେ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି? ସୂଚନା ଯାଞ୍ଚ କରନ୍ତୁ।"],public:["ସାର୍ବଜନୀନ ତଥ୍ୟ","କେଉଁ ସାର୍ବଜନୀନ ନୀତି ବିଷୟରେ ନିରପେକ୍ଷ ତଥ୍ୟ ଚାହୁଁଛନ୍ତି? "],ideas:["ଆଇଡିଆ ସହାୟକ","ଆପଣଙ୍କ ଧାରଣା କିମ୍ବା ସମସ୍ୟା ଲେଖନ୍ତୁ।"]};
+let active="";const ws=document.getElementById("workspace"),body=document.getElementById("toolBody"),res=document.getElementById("result");
+document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{active=b.dataset.tool;document.getElementById("toolTitle").textContent=labels[active][0];document.getElementById("toolHint").textContent=labels[active][1];body.innerHTML=active==="calculator"?'<input id="entry" inputmode="decimal" placeholder="ଉଦାହରଣ: 25+75">':'<textarea id="entry" placeholder="ଏଠାରେ ଲେଖନ୍ତୁ…"></textarea>';res.textContent="";ws.classList.remove("hidden");ws.scrollIntoView({behavior:"smooth"});});
+document.getElementById("close").onclick=()=>ws.classList.add("hidden");document.getElementById("clear").onclick=()=>{document.getElementById("entry").value="";res.textContent=""};
+document.getElementById("run").onclick=()=>{let v=document.getElementById("entry").value.trim();if(!v){res.textContent="ଦୟାକରି କିଛି ଲେଖନ୍ତୁ।";return}if(active==="calculator"){if(!/^[0-9+\-*/().%\s]+$/.test(v)){res.textContent="କେବଳ ସଂଖ୍ୟା ଓ + − × ÷ ଚିହ୍ନ ବ୍ୟବହାର କରନ୍ତୁ।";return}try{let n=Function('"use strict";return ('+v+')')();res.textContent="ଫଳାଫଳ: "+n}catch(e){res.textContent="ଗଣନା ଯାଞ୍ଚ କରନ୍ତୁ।"}return}if(active==="notes"){localStorage.setItem("onelife-note",v);res.textContent="ଏହି ଡିଭାଇସ୍‌ରେ ନୋଟ୍ ସେଭ୍ ହୋଇଛି।";return}res.textContent="ଏହି ଫିଚର୍ ପାଇଁ ସୁରକ୍ଷିତ AI ସର୍ଭର ସଂଯୋଗ ଆବଶ୍ୟକ। ଏହି ପ୍ରୋଟୋଟାଇପ୍‌ରେ ଲାଇଭ୍ AI ଚାଲୁ ନାହିଁ। ଆପଣଙ୍କ ଲେଖା ସର୍ଭରକୁ ପଠାଯାଇନାହିଁ।"};
+document.getElementById("search").oninput=e=>{let q=e.target.value.toLowerCase();document.querySelectorAll("[data-tool]").forEach(b=>b.style.display=b.innerText.toLowerCase().includes(q)?"":"none")};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
