@@ -17,6 +17,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import android.content.SharedPreferences;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +31,9 @@ public class MainActivity extends Activity {
     private final int muted = Color.rgb(155, 166, 190);
     private SharedPreferences recordsStore;
     private final List<String> records = new ArrayList<>();
+    private final List<String> trackerRecords = new ArrayList<>();
+    private TextToSpeech voice;
+    private boolean voiceReady = false;
 
     private int dp(float v) { return (int)(v * getResources().getDisplayMetrics().density + 0.5f); }
 
@@ -118,6 +123,50 @@ public class MainActivity extends Activity {
             }).show();
     }
 
+    private void showTrackerDialog(String tracker) {
+        EditText input = new EditText(this);
+        input.setHint("Example: Monthly amount ₹500 • Notes • Next date");
+        input.setMinLines(2);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        new AlertDialog.Builder(this)
+            .setTitle(tracker + " • Manual Demo Tracker")
+            .setMessage("Add non-sensitive sample notes only. Do not enter policy numbers, account numbers, passwords or OTPs. No live account lookup is connected.")
+            .setView(input)
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Save Note", (d, w) -> {
+                String value = input.getText().toString().trim();
+                if (!value.isEmpty()) {
+                    String entry = tracker + ": " + value.replace("\\n", " ");
+                    trackerRecords.add(0, entry);
+                    StringBuilder all = new StringBuilder();
+                    for (String item : trackerRecords) all.append(item).append("\\n");
+                    recordsStore.edit().putString("trackers", all.toString()).apply();
+                    Toast.makeText(this, "Demo tracking note saved on this device", Toast.LENGTH_LONG).show();
+                }
+            }).show();
+    }
+
+    private void showVoiceDemo() {
+        new AlertDialog.Builder(this)
+            .setTitle("Payment Voice • Demo")
+            .setMessage("This is only a simulated announcement. It does not confirm a real UPI payment.")
+            .setPositiveButton("Test Received Voice", (d, w) -> speakReceived())
+            .setNegativeButton("Close", null)
+            .show();
+    }
+
+    private void speakReceived() {
+        if (voiceReady && voice != null) {
+            int result = voice.setLanguage(new Locale("en", "IN"));
+            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                voice.setLanguage(Locale.ENGLISH);
+            }
+            voice.speak("Demo. Five hundred rupees received. This is not a real payment.", TextToSpeech.QUEUE_FLUSH, null, "demo-payment-received");
+        } else {
+            Toast.makeText(this, "Voice engine is getting ready. Please try again.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
     private void showGoalDialog() {
         EditText input = new EditText(this);
         input.setHint("Example: Save for a bicycle");
@@ -154,6 +203,14 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         recordsStore = getSharedPreferences("smart_money_demo_records", MODE_PRIVATE);
+        String savedTrackers = recordsStore.getString("trackers", "");
+        if (savedTrackers != null && !savedTrackers.isEmpty()) {
+            for (String line : savedTrackers.split("\\n")) if (!line.trim().isEmpty()) trackerRecords.add(line.trim());
+        }
+        voice = new TextToSpeech(this, status -> {
+            voiceReady = status == TextToSpeech.SUCCESS;
+            if (voiceReady) voice.setLanguage(Locale.ENGLISH);
+        });
         String savedRecords = recordsStore.getString("records", "");
         if (savedRecords != null && !savedRecords.isEmpty()) {
             for (String line : savedRecords.split("\\n")) if (!line.trim().isEmpty()) records.add(line.trim());
@@ -243,7 +300,13 @@ public class MainActivity extends Activity {
         addSpace(root, 10);
         addTool(root, "Money Manager", "Income and expense tracking", cyan);
         addTool(root, "Savings Goals", "Plan goals and follow progress", purple);
-        addTool(root, "Investment Tracker", "Manual SIP, RD, FD and PF notes", cyan);
+        addTool(root, "Mutual Fund Tracker", "Manual investment notes • Demo only", cyan);
+        addTool(root, "SIP Tracker", "Installment amount and next date notes", purple);
+        addTool(root, "PF Tracker", "Manual PF balance and deposit notes", cyan);
+        addTool(root, "RD Tracker", "Recurring deposit notes and maturity date", purple);
+        addTool(root, "FD Tracker", "Deposit, interest and maturity notes", cyan);
+        addTool(root, "Insurance Tracker", "Premium and renewal date notes • No policy lookup", purple);
+        addTool(root, "Payment Voice Demo", "Test a simulated payment received announcement", cyan);
         addTool(root, "AI Money Insights", "Simple insights from demo figures", purple);
 
         addSpace(root, 18);
@@ -253,6 +316,14 @@ public class MainActivity extends Activity {
 
         scroll.addView(root);
         setContentView(scroll);
+    }
+
+    @Override protected void onDestroy() {
+        if (voice != null) {
+            voice.stop();
+            voice.shutdown();
+        }
+        super.onDestroy();
     }
 
     private void addTool(LinearLayout root, String title, String detail, int accent) {
@@ -271,6 +342,8 @@ public class MainActivity extends Activity {
         item.setOnClickListener(v -> {
             if (title.equals("Money Manager")) showMoneyManager();
             else if (title.equals("Savings Goals")) showGoalDialog();
+            else if (title.equals("Payment Voice Demo")) showVoiceDemo();
+            else if (title.endsWith("Tracker")) showTrackerDialog(title);
             else showDemo(title);
         });
         LinearLayout.LayoutParams p = params(-1, -2);
