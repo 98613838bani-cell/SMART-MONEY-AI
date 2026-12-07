@@ -25,10 +25,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends Activity {
-    private final int bg = Color.rgb(8, 11, 24);
-    private final int panel = Color.rgb(19, 25, 45);
-    private final int cyan = Color.rgb(62, 220, 255);
-    private final int purple = Color.rgb(157, 105, 255);
+    private final int bg = Color.rgb(15, 8, 31);
+    private final int panel = Color.rgb(31, 20, 49);
+    private final int cyan = Color.rgb(124, 72, 224);
+    private final int purple = Color.rgb(202, 164, 255);
     private final int muted = Color.rgb(155, 166, 190);
     private SharedPreferences recordsStore;
     private final List<String> records = new ArrayList<>();
@@ -213,7 +213,7 @@ public class MainActivity extends Activity {
         TextView t = label(title, 13, Color.WHITE, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(14), dp(12), dp(14), dp(12));
-        t.setBackground(shape(Color.rgb(35, 43, 70), 14));
+        t.setBackground(shape(Color.rgb(55, 36, 83), 14));
         t.setOnClickListener(v -> {
             if (title.contains("Income")) showAmountDialog("Add Income", "Income");
             else if (title.contains("Expense")) showAmountDialog("Add Expense", "Expense");
@@ -270,25 +270,25 @@ public class MainActivity extends Activity {
         header.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout brandBox = column();
         TextView brand = label("SMART MONEY AI", 22, cyan, true);
-        TextView subtitle = label("YOUR PERSONAL MONEY DASHBOARD", 9, muted, true);
+        TextView subtitle = label("PAYMENTS  •  MONEY  •  SAVINGS", 9, muted, true);
         brandBox.addView(brand);
         addSpace(brandBox, 3);
         brandBox.addView(subtitle);
         header.addView(brandBox, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView demo = label("DEMO", 11, cyan, true);
+        TextView demo = label("● DEMO", 11, Color.WHITE, true);
         demo.setPadding(dp(12), dp(7), dp(12), dp(7));
-        demo.setBackground(shape(Color.rgb(18, 54, 73), 20));
+        demo.setBackground(shape(Color.rgb(103, 61, 168), 20));
         header.addView(demo);
         root.addView(header);
 
         addSpace(root, 22);
         LinearLayout balance = column();
         balance.setPadding(dp(19), dp(19), dp(19), dp(19));
-        GradientDrawable heroBg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Color.rgb(22, 65, 91), Color.rgb(43, 39, 91), Color.rgb(26, 31, 61)});
+        GradientDrawable heroBg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Color.rgb(91, 42, 166), Color.rgb(58, 31, 111), Color.rgb(34, 22, 61)});
         heroBg.setCornerRadius(dp(24));
-        heroBg.setStroke(dp(1), Color.rgb(67, 107, 145));
+        heroBg.setStroke(dp(1), Color.rgb(151, 105, 224));
         balance.setBackground(heroBg);
-        balance.addView(label("TOTAL BALANCE  •  OVERVIEW", 12, Color.rgb(199, 222, 242), true));
+        balance.addView(label("MY BALANCE  •  DEMO OVERVIEW", 12, Color.rgb(199, 222, 242), true));
         addSpace(balance, 8);
         balance.addView(label("₹25,000", 36, Color.WHITE, true));
         addSpace(balance, 5);
@@ -334,7 +334,7 @@ public class MainActivity extends Activity {
         root.addView(chartCard);
 
         addSpace(root, 20);
-        root.addView(label("QUICK ACTIONS", 16, Color.WHITE, true));
+        root.addView(label("PAYMENT SHORTCUTS", 16, Color.WHITE, true));
         addSpace(root, 10);
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
@@ -392,7 +392,7 @@ public class MainActivity extends Activity {
 
         TextView icon = label(iconFor(title), 21, accent, true);
         icon.setGravity(Gravity.CENTER);
-        icon.setBackground(shape(Color.rgb(31, 43, 69), 13));
+        icon.setBackground(shape(Color.rgb(48, 32, 72), 13));
         item.addView(icon, params(46, 46));
 
         LinearLayout words = column();
