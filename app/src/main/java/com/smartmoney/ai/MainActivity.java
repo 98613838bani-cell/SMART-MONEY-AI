@@ -146,6 +146,27 @@ public class MainActivity extends Activity {
             }).show();
     }
 
+    private void showPaymentDemo(String mode) {
+        String message;
+        if (mode.equals("Send Money")) {
+            message = "Demo screen only. Choose a sample amount to preview a payment. No money will be sent and no UPI ID or bank details are collected.";
+        } else if (mode.equals("Receive Money")) {
+            message = "Demo receive screen. This does not create a real payment request or receive money.";
+        } else if (mode.equals("Scan QR")) {
+            message = "QR scanning is a visual demo placeholder. No QR code is scanned and no payment is made.";
+        } else {
+            StringBuilder history = new StringBuilder("DEMO TRANSACTION HISTORY\\n\\n");
+            if (records.isEmpty()) history.append("No demo transactions yet.");
+            else for (String item : records) history.append("• ").append(item).append(" (Demo)\\n");
+            message = history.toString();
+        }
+        new AlertDialog.Builder(this)
+            .setTitle(mode + " • Demo")
+            .setMessage(message)
+            .setPositiveButton("OK", null)
+            .show();
+    }
+
     private void showVoiceDemo() {
         new AlertDialog.Builder(this)
             .setTitle("Payment Voice • Demo")
@@ -306,6 +327,10 @@ public class MainActivity extends Activity {
         addTool(root, "RD Tracker", "Recurring deposit notes and maturity date", purple);
         addTool(root, "FD Tracker", "Deposit, interest and maturity notes", cyan);
         addTool(root, "Insurance Tracker", "Premium and renewal date notes • No policy lookup", purple);
+        addTool(root, "Send Money", "PhonePe-style payment preview • Demo only", cyan);
+        addTool(root, "Receive Money", "Simulated receive screen • No real payment", purple);
+        addTool(root, "Scan QR", "QR scan preview • Demo only", cyan);
+        addTool(root, "Transaction History", "View locally saved demo entries", purple);
         addTool(root, "Payment Voice Demo", "Test a simulated payment received announcement", cyan);
         addTool(root, "AI Money Insights", "Simple insights from demo figures", purple);
 
@@ -343,6 +368,7 @@ public class MainActivity extends Activity {
             if (title.equals("Money Manager")) showMoneyManager();
             else if (title.equals("Savings Goals")) showGoalDialog();
             else if (title.equals("Payment Voice Demo")) showVoiceDemo();
+            else if (title.equals("Send Money") || title.equals("Receive Money") || title.equals("Scan QR") || title.equals("Transaction History")) showPaymentDemo(title);
             else if (title.endsWith("Tracker")) showTrackerDialog(title);
             else showDemo(title);
         });
