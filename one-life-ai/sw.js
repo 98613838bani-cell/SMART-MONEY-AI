@@ -1,4 +1,4 @@
-const CACHE="onelife-demo-v14";
+const CACHE="onelife-demo-v15";
 const CORE=["./","./index.html","./manifest.json","./icons/logo.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("onelife-demo-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
