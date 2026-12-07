@@ -1,0 +1,9 @@
+{
+  "name": "ONE LIFE AI",
+  "short_name": "ONE LIFE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "description": "Everyday tools for learning, work, business and life."
+}
