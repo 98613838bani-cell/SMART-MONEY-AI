@@ -4,43 +4,233 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
 
 public class MainActivity extends Activity {
-    private int bg = Color.rgb(7, 10, 22);
-    private int panel = Color.rgb(19, 25, 45);
-    private int cyan = Color.rgb(67, 220, 255);
-    private TextView text(String s, int size, int color) {
-        TextView t = new TextView(this); t.setText(s); t.setTextSize(size);
-        t.setTextColor(color); t.setPadding(18, 14, 18, 14);
+    private final int bg = Color.rgb(8, 11, 24);
+    private final int panel = Color.rgb(19, 25, 45);
+    private final int cyan = Color.rgb(62, 220, 255);
+    private final int purple = Color.rgb(157, 105, 255);
+    private final int muted = Color.rgb(155, 166, 190);
+
+    private int dp(float v) { return (int)(v * getResources().getDisplayMetrics().density + 0.5f); }
+
+    private GradientDrawable shape(int color, int radius) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(color);
+        d.setCornerRadius(dp(radius));
+        return d;
+    }
+
+    private TextView label(String value, int size, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(value);
+        t.setTextSize(size);
+        t.setTextColor(color);
+        if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         return t;
     }
-    private void card(LinearLayout root, String title, String value, String note) {
-        LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(8, 8, 8, 8); box.setBackgroundColor(panel);
-        TextView a=text(title,14,Color.LTGRAY), b=text(value,25,Color.WHITE), c=text(note,12,cyan);
-        b.setTypeface(null, Typeface.BOLD); box.addView(a); box.addView(b); box.addView(c);
-        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2); p.setMargins(0,8,0,8); root.addView(box,p);
+
+    private LinearLayout column() {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        return l;
     }
+
+    private LinearLayout.LayoutParams params(int w, int h) {
+        return new LinearLayout.LayoutParams(w < 0 ? w : dp(w), h < 0 ? h : dp(h));
+    }
+
+    private void addSpace(LinearLayout root, int height) {
+        root.addView(new View(this), params(1, height));
+    }
+
+    private LinearLayout card(String title, String value, String detail, int accent) {
+        LinearLayout box = column();
+        box.setPadding(dp(16), dp(15), dp(16), dp(15));
+        box.setBackground(shape(panel, 18));
+        TextView a = label(title, 12, muted, true);
+        TextView b = label(value, 23, Color.WHITE, true);
+        TextView c = label(detail, 11, accent, false);
+        box.addView(a);
+        addSpace(box, 7);
+        box.addView(b);
+        addSpace(box, 5);
+        box.addView(c);
+        return box;
+    }
+
+    private void showDemo(String feature) {
+        Toast.makeText(this, feature + " — demo feature", Toast.LENGTH_SHORT).show();
+    }
+
+    private TextView action(String title) {
+        TextView t = label(title, 13, Color.WHITE, true);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(14), dp(12), dp(14), dp(12));
+        t.setBackground(shape(Color.rgb(35, 43, 70), 14));
+        t.setOnClickListener(v -> showDemo(title));
+        return t;
+    }
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        ScrollView scroll=new ScrollView(this); scroll.setBackgroundColor(bg);
-        LinearLayout root=new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setPadding(18,24,18,24);
-        TextView brand=text("SMART MONEY AI",24,cyan); brand.setTypeface(null,Typeface.BOLD); root.addView(brand);
-        root.addView(text("Your money, clearly organised",14,Color.LTGRAY));
-        card(root,"TOTAL BALANCE","₹ 25,000","Demo balance • sample data only");
-        card(root,"MONTHLY INCOME","₹ 18,000","Example income");
-        card(root,"MONTHLY EXPENSES","₹ 7,500","Example expenses");
-        TextView section=text("QUICK TOOLS",18,Color.WHITE); section.setTypeface(null,Typeface.BOLD); root.addView(section);
-        card(root,"Money Manager","Income • Expenses","Track sample entries locally in this demo");
-        card(root,"Savings Goals","Emergency fund • Travel","Set goals and monitor progress");
-        card(root,"Investments Tracker","SIP • RD • FD • PF","Manual demo tracking only; no live prices or advice");
-        card(root,"AI Money Insights","Spend thoughtfully","Demo insights based on sample figures");
-        TextView disclaimer=text("DEMO APP: No real UPI payments, bank connection, or investment transactions are available.",12,Color.LTGRAY);
-        root.addView(disclaimer);
-        scroll.addView(root); setContentView(scroll);
+        getWindow().setStatusBarColor(bg);
+        getWindow().setNavigationBarColor(bg);
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(bg);
+
+        LinearLayout root = column();
+        root.setPadding(dp(20), dp(20), dp(20), dp(24));
+
+        LinearLayout header = new LinearLayout(this);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout brandBox = column();
+        TextView brand = label("SMART MONEY AI", 22, cyan, true);
+        TextView subtitle = label("YOUR PERSONAL MONEY DASHBOARD", 9, muted, true);
+        brandBox.addView(brand);
+        addSpace(brandBox, 3);
+        brandBox.addView(subtitle);
+        header.addView(brandBox, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView demo = label("DEMO", 11, cyan, true);
+        demo.setPadding(dp(12), dp(7), dp(12), dp(7));
+        demo.setBackground(shape(Color.rgb(18, 54, 73), 20));
+        header.addView(demo);
+        root.addView(header);
+
+        addSpace(root, 22);
+        LinearLayout balance = column();
+        balance.setPadding(dp(19), dp(19), dp(19), dp(19));
+        balance.setBackground(shape(Color.rgb(26, 35, 65), 22));
+        balance.addView(label("TOTAL BALANCE", 12, muted, true));
+        addSpace(balance, 8);
+        balance.addView(label("₹ 25,000", 32, Color.WHITE, true));
+        addSpace(balance, 5);
+        balance.addView(label("Sample demo amount  •  Not real account data", 11, cyan, false));
+        addSpace(balance, 15);
+        TextView viewDetails = action("VIEW MONEY SUMMARY  →");
+        balance.addView(viewDetails);
+        root.addView(balance);
+
+        addSpace(root, 20);
+        root.addView(label("MONTHLY OVERVIEW", 16, Color.WHITE, true));
+        addSpace(root, 10);
+
+        LinearLayout stats = new LinearLayout(this);
+        stats.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout income = card("INCOME", "₹18,000", "This month", cyan);
+        LinearLayout expense = card("EXPENSES", "₹7,500", "This month", purple);
+        LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, -2, 1);
+        half.setMargins(0, 0, dp(7), 0);
+        stats.addView(income, half);
+        LinearLayout.LayoutParams half2 = new LinearLayout.LayoutParams(0, -2, 1);
+        half2.setMargins(dp(7), 0, 0, 0);
+        stats.addView(expense, half2);
+        root.addView(stats);
+
+        addSpace(root, 20);
+        root.addView(label("CASH FLOW", 16, Color.WHITE, true));
+        addSpace(root, 8);
+        LinearLayout chartCard = column();
+        chartCard.setPadding(dp(14), dp(12), dp(14), dp(12));
+        chartCard.setBackground(shape(panel, 18));
+        chartCard.addView(new CashFlowChart(this), params(-1, 150));
+        root.addView(chartCard);
+
+        addSpace(root, 20);
+        root.addView(label("QUICK ACTIONS", 16, Color.WHITE, true));
+        addSpace(root, 10);
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        TextView addIncome = action("+  Add Income");
+        TextView addExpense = action("−  Add Expense");
+        LinearLayout.LayoutParams act1 = new LinearLayout.LayoutParams(0, -2, 1);
+        act1.setMargins(0, 0, dp(6), 0);
+        LinearLayout.LayoutParams act2 = new LinearLayout.LayoutParams(0, -2, 1);
+        act2.setMargins(dp(6), 0, 0, 0);
+        actions.addView(addIncome, act1);
+        actions.addView(addExpense, act2);
+        root.addView(actions);
+
+        addSpace(root, 20);
+        root.addView(label("YOUR TOOLS", 16, Color.WHITE, true));
+        addSpace(root, 10);
+        addTool(root, "Money Manager", "Income and expense tracking", cyan);
+        addTool(root, "Savings Goals", "Plan goals and follow progress", purple);
+        addTool(root, "Investment Tracker", "Manual SIP, RD, FD and PF notes", cyan);
+        addTool(root, "AI Money Insights", "Simple insights from demo figures", purple);
+
+        addSpace(root, 18);
+        TextView note = label("SAFE DEMO • No real UPI payments, bank connections, live investments or financial advice. All amounts shown are sample data.", 10, muted, false);
+        note.setGravity(Gravity.CENTER);
+        root.addView(note);
+
+        scroll.addView(root);
+        setContentView(scroll);
+    }
+
+    private void addTool(LinearLayout root, String title, String detail, int accent) {
+        LinearLayout item = new LinearLayout(this);
+        item.setOrientation(LinearLayout.HORIZONTAL);
+        item.setGravity(Gravity.CENTER_VERTICAL);
+        item.setPadding(dp(15), dp(14), dp(15), dp(14));
+        item.setBackground(shape(panel, 16));
+        LinearLayout words = column();
+        words.addView(label(title, 15, Color.WHITE, true));
+        addSpace(words, 4);
+        words.addView(label(detail, 11, muted, false));
+        item.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView arrow = label("›", 26, accent, true);
+        item.addView(arrow);
+        item.setOnClickListener(v -> showDemo(title));
+        LinearLayout.LayoutParams p = params(-1, -2);
+        p.setMargins(0, 0, 0, dp(9));
+        root.addView(item, p);
+    }
+
+    private class CashFlowChart extends View {
+        private final Paint paint = new Paint(3);
+        CashFlowChart(Activity context) { super(context); }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float w = getWidth();
+            float h = getHeight();
+            float left = dp(12), right = w - dp(12), top = dp(14), bottom = h - dp(28);
+            paint.setStrokeWidth(dp(1));
+            paint.setColor(Color.rgb(48, 57, 82));
+            for (int i = 0; i < 3; i++) {
+                float y = top + (bottom - top) * i / 2f;
+                canvas.drawLine(left, y, right, y, paint);
+            }
+            float[] inc = {0.55f,0.72f,0.62f,0.85f,0.68f,0.92f};
+            float[] exp = {0.32f,0.40f,0.36f,0.50f,0.42f,0.48f};
+            float gap = (right - left) / 6f;
+            for (int i = 0; i < 6; i++) {
+                float x = left + gap * i + gap / 2f;
+                float barW = gap * 0.22f;
+                paint.setColor(cyan);
+                canvas.drawRoundRect(new RectF(x - barW - dp(2), bottom - (bottom-top)*inc[i], x - dp(2), bottom), dp(4), dp(4), paint);
+                paint.setColor(purple);
+                canvas.drawRoundRect(new RectF(x + dp(2), bottom - (bottom-top)*exp[i], x + barW + dp(2), bottom), dp(4), dp(4), paint);
+            }
+            String[] months = {"JUL","AUG","SEP","OCT","NOV","DEC"};
+            paint.setTextSize(dp(9));
+            paint.setColor(muted);
+            paint.setTextAlign(Paint.Align.CENTER);
+            for (int i = 0; i < 6; i++) canvas.drawText(months[i], left + gap * i + gap / 2f, h - dp(7), paint);
+        }
     }
 }
