@@ -222,6 +222,24 @@ public class MainActivity extends Activity {
         return t;
     }
 
+    private String iconFor(String title) {
+        if (title.equals("Money Manager")) return "💼";
+        if (title.equals("Savings Goals")) return "🎯";
+        if (title.equals("Mutual Fund Tracker")) return "📊";
+        if (title.equals("SIP Tracker")) return "📅";
+        if (title.equals("PF Tracker")) return "🏦";
+        if (title.equals("RD Tracker")) return "🔁";
+        if (title.equals("FD Tracker")) return "💰";
+        if (title.equals("Insurance Tracker")) return "🛡️";
+        if (title.equals("Send Money")) return "➤";
+        if (title.equals("Receive Money")) return "⬇";
+        if (title.equals("Scan QR")) return "▦";
+        if (title.equals("Transaction History")) return "🧾";
+        if (title.equals("Payment Voice Demo")) return "🔊";
+        if (title.equals("AI Money Insights")) return "✨";
+        return "●";
+    }
+
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         recordsStore = getSharedPreferences("smart_money_demo_records", MODE_PRIVATE);
@@ -369,13 +387,22 @@ public class MainActivity extends Activity {
         LinearLayout item = new LinearLayout(this);
         item.setOrientation(LinearLayout.HORIZONTAL);
         item.setGravity(Gravity.CENTER_VERTICAL);
-        item.setPadding(dp(15), dp(14), dp(15), dp(14));
+        item.setPadding(dp(13), dp(13), dp(13), dp(13));
         item.setBackground(shape(panel, 16));
+
+        TextView icon = label(iconFor(title), 21, accent, true);
+        icon.setGravity(Gravity.CENTER);
+        icon.setBackground(shape(Color.rgb(31, 43, 69), 13));
+        item.addView(icon, params(46, 46));
+
         LinearLayout words = column();
         words.addView(label(title, 15, Color.WHITE, true));
         addSpace(words, 4);
         words.addView(label(detail, 11, muted, false));
-        item.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams wordParams = new LinearLayout.LayoutParams(0, -2, 1);
+        wordParams.setMargins(dp(12), 0, dp(6), 0);
+        item.addView(words, wordParams);
+
         TextView arrow = label("›", 26, accent, true);
         item.addView(arrow);
         item.setOnClickListener(v -> {
